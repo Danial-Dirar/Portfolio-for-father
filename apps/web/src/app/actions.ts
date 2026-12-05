@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { clientIpFromChain } from '@/lib/client-ip';
 
 type Field = 'name' | 'email' | 'organisation' | 'subject' | 'message';
 
@@ -11,10 +12,12 @@ export type ContactState =
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000/api';
 
-/** The visitor's address as seen by this server, so the API rate-limits each visitor, not this server. */
+/** Proxies in front of this server that append to X-Forwarded-For (see .env.example). */
+const TRUSTED_PROXY_HOPS = Number(process.env.TRUSTED_PROXY_HOPS ?? 0);
+
+/** The visitor's address, so the API rate-limits each visitor rather than this server. */
 async function visitorIp() {
-  const h = await headers();
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || undefined;
+  return clientIpFromChain((await headers()).get('x-forwarded-for'), TRUSTED_PROXY_HOPS);
 }
 
 /** Sends the contact form to the NestJS API, which validates and stores it. */

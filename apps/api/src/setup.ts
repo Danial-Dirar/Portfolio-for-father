@@ -7,7 +7,9 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
  * than the Next server. Requests from anywhere else cannot spoof it.
  * Accepts a hop count ("1"), "true"/"false", or addresses/subnets ("10.0.0.0/8").
  */
-export function trustProxy(value = process.env.TRUST_PROXY ?? 'loopback'): boolean | number | string {
+export function trustProxy(
+  value = process.env.TRUST_PROXY ?? 'loopback',
+): boolean | number | string {
   const v = value.trim();
   if (v === 'true') return true;
   if (v === 'false' || v === '') return false;
