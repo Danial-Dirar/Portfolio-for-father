@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
-import { App } from 'supertest/types.js';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { AppModule } from './../src/app.module.js';
+import { configureApp } from './../src/setup.js';
 
 describe('Portfolio API (e2e)', () => {
-  let app: INestApplication<App>;
+  let app: NestExpressApplication;
   let dir: string;
 
   beforeEach(async () => {
@@ -17,8 +17,7 @@ describe('Portfolio API (e2e)', () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
-    app = moduleFixture.createNestApplication();
-    app.setGlobalPrefix('api');
+    app = configureApp(moduleFixture.createNestApplication<NestExpressApplication>());
     await app.init();
   });
 
@@ -111,5 +110,23 @@ describe('Portfolio API (e2e)', () => {
         website: 'spam.example',
       })
       .expect(400);
+  });
+  it('rate-limits contact messages per visitor, not per proxy', async () => {
+    const send = (ip: string) =>
+      request(app.getHttpServer())
+        .post('/api/contact')
+        .set('x-forwarded-for', ip)
+        .send({
+          name: 'A. Researcher',
+          email: 'a@example.org',
+          subject: 'research',
+          message: 'I would like to discuss recharge pilots in the Barind.',
+        });
+    for (let i = 0; i < 5; i++) await send('203.0.113.7').expect(201);
+    await send('203.0.113.7').expect(429);
+    // A second visitor behind the same Next server still gets through
+    await send('198.51.100.4').expect(201);
+    const stored = await readFile(process.env.CONTACT_STORE!, 'utf8');
+    expect(stored).toContain('198.51.100.4');
   });
 });

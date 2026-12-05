@@ -1,5 +1,7 @@
 'use server';
 
+import { headers } from 'next/headers';
+
 type Field = 'name' | 'email' | 'organisation' | 'subject' | 'message';
 
 export type ContactState =
@@ -8,6 +10,12 @@ export type ContactState =
   | { status: 'error'; message?: string; fieldErrors?: Partial<Record<Field, string>>; values: Partial<Record<Field, string>> };
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000/api';
+
+/** The visitor's address as seen by this server, so the API rate-limits each visitor, not this server. */
+async function visitorIp() {
+  const h = await headers();
+  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || undefined;
+}
 
 /** Sends the contact form to the NestJS API, which validates and stores it. */
 export async function sendMessage(_prev: ContactState, form: FormData): Promise<ContactState> {
@@ -28,9 +36,10 @@ export async function sendMessage(_prev: ContactState, form: FormData): Promise<
   if (Object.keys(fieldErrors).length) return { status: 'error', fieldErrors, values };
 
   try {
+    const ip = await visitorIp();
     const res = await fetch(`${API_URL}/contact`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...(ip ? { 'x-forwarded-for': ip } : {}) },
       body: JSON.stringify({ ...values, website }),
       signal: AbortSignal.timeout(8000),
     });

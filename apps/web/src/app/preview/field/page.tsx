@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { Archivo } from 'next/font/google';
 import { landscapes } from '@iqh/content';
@@ -33,8 +34,8 @@ export default async function FieldJournal() {
           <nav aria-label="Sections" className="hidden gap-7 sm:flex">
             <a href="#about">About</a>
             <a href="#notes">Field notes</a>
-            <a href="/#publications">Publications</a>
-            <a href="/#contact">Contact</a>
+            <Link href="/#publications">Publications</Link>
+            <Link href="/#contact">Contact</Link>
           </nav>
         </header>
 

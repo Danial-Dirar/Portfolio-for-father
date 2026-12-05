@@ -1,9 +1,10 @@
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
+import { configureApp } from './setup.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.setGlobalPrefix('api');
+  const app = configureApp(await NestFactory.create<NestExpressApplication>(AppModule));
   app.enableCors({
     origin: (process.env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')

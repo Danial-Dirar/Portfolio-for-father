@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { Hanken_Grotesk } from 'next/font/google';
 import { landscapes } from '@iqh/content';
@@ -30,8 +31,8 @@ export default async function DeepWater() {
           <span className="pointer-events-auto text-base font-medium tracking-tight">Iquebal Hossain</span>
           <nav aria-label="Sections" className="pointer-events-auto hidden gap-7 text-[#a9c3cb] sm:flex">
             <a href="#story" className="hover:text-white">Story</a>
-            <a href="/#publications" className="hover:text-white">Publications</a>
-            <a href="/#contact" className="hover:text-white">Contact</a>
+            <Link href="/#publications" className="hover:text-white">Publications</Link>
+            <Link href="/#contact" className="hover:text-white">Contact</Link>
           </nav>
         </header>
 
