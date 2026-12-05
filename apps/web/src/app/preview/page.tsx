@@ -18,12 +18,17 @@ const DIRECTIONS = [
     name: 'C. Deep Water',
     idea: 'Dark and immersive. Rain falls on the canal and the water ripples under your cursor; the story is revealed as you scroll.',
   },
+  {
+    href: '/preview/log',
+    name: 'D. Monograph with a water table',
+    idea: 'B’s calm book layout, with one idea from the first version: the contents are drawn as a borehole log and a water-table marker sinks through it as you read.',
+  },
 ];
 
 export default function PreviewIndex() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-20 font-sans sm:px-8">
-      <h1 className="font-serif text-4xl">Three design directions</h1>
+      <h1 className="font-serif text-4xl">Design directions</h1>
       <p className="mt-4 text-text-soft">Same content and photographs, three different ways of presenting them.</p>
       <ul className="mt-10 divide-y divide-rule border-y border-rule">
         {DIRECTIONS.map((d) => (
