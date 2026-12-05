@@ -1,0 +1,282 @@
+@import 'tailwindcss';
+
+/*
+  Palette: the Barind cross-section.
+  silt (surface), clay ochre, paddy green, recharge blue, deep aquifer ink.
+*/
+:root {
+  --silt: #eef0ea;
+  --silt-2: #e2e7df;
+  --rule: #c5cfca;
+  --ink: #0e2a33;
+  --ink-soft: #3e5660;
+  --recharge: #1a74a0;
+  --recharge-soft: #cfe3ec;
+  --ochre: #a8742a;
+  --ochre-deep: #7a5218;
+  --paddy: #5b7f3a;
+
+  /* Underground sections stay dark in both themes */
+  --deep: #0e2a33;
+  --deep-2: #143640;
+  --deep-ink: #e6ece8;
+  --deep-soft: #a4b8bc;
+  --aqua: #74c4dc;
+
+  --surface: var(--silt);
+  --surface-2: var(--silt-2);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --accent: var(--recharge);
+  --accent-text: #155f84;
+  --clay-text: var(--ochre-deep);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #10242b;
+    --surface-2: #163039;
+    --rule: #2c4750;
+    --text: #e6ece8;
+    --text-soft: #a4b8bc;
+    --accent: #74c4dc;
+    --accent-text: #8fd3e8;
+    --clay-text: #d8a65a;
+    --recharge-soft: #1b4656;
+    --deep: #081a20;
+    --deep-2: #0f262d;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-rule: var(--rule);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-clay: var(--clay-text);
+  --color-ochre: var(--ochre);
+  --color-paddy: var(--paddy);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-soft: var(--deep-soft);
+  --color-aqua: var(--aqua);
+  --color-recharge-soft: var(--recharge-soft);
+
+  --font-serif: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale, ratio 1.25 on an 18px body */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.4rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.5rem;
+}
+
+html {
+  background: var(--surface);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern', 'liga', 'onum';
+}
+
+::selection {
+  background: var(--recharge);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--aqua);
+}
+
+/* Lining figures for dates and data; tabular only where columns must align */
+.figures {
+  font-feature-settings: 'kern', 'lnum', 'pnum';
+  font-variant-numeric: lining-nums proportional-nums;
+}
+.tabular {
+  font-feature-settings: 'kern', 'lnum', 'tnum';
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-variation-settings: 'opsz' 72;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+
+.prose-measure {
+  max-width: 66ch;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero entrance: one orchestrated moment, pure CSS so there is no flash before hydration */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes strata-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    display: inline-block;
+    animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+  }
+  .hero-fade {
+    animation: fade-in 0.9s ease-out both;
+    animation-delay: calc(var(--i, 0) * 120ms + 500ms);
+  }
+  .hero-strata {
+    animation: strata-in 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+    animation-delay: 300ms;
+  }
+}
+
+/* Rain and percolation in the hero cross-section */
+@keyframes rain {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(90px);
+    opacity: 0;
+  }
+}
+@keyframes percolate {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(var(--drop, 220px));
+    opacity: 0;
+  }
+}
+@keyframes ripple {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rain-drop {
+    animation: rain 1.4s linear infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .percolate {
+    animation: percolate 3.2s cubic-bezier(0.45, 0, 0.7, 1) infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .water-ripple {
+    animation: ripple 6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-drop,
+  .percolate {
+    display: none;
+  }
+}
+
+/* Photographs from a phone archive: a gentle, consistent grade */
+.archive-photo {
+  filter: saturate(0.92) contrast(1.04);
+}
+
+/* Native dialog */
+dialog::backdrop {
+  background: rgb(5 18 22 / 0.88);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Preview: slow push-in on the Field Journal hero photo */
+@keyframes slowzoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
