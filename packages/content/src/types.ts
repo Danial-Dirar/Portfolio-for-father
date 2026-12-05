@@ -106,6 +106,8 @@ export interface Profile {
   name: string;
   honorific: string;
   shortName: string;
+  /** How he is introduced: a civil engineer first, water second. */
+  title: string;
   headline: string;
   currentRole: { title: string; org: string; place: string; since: string };
   summary: string[];

@@ -4,7 +4,8 @@ export const profile: Profile = {
   name: 'Md. Iquebal Hossain',
   honorific: 'PhD',
   shortName: 'Dr Iquebal Hossain',
-  headline: 'Water resources engineer working on groundwater, managed aquifer recharge and irrigation in Bangladesh’s drought-prone Barind Tract.',
+  title: 'Civil engineer specialising in groundwater and irrigation',
+  headline: 'A civil engineer who has spent three decades on groundwater, irrigation and managed aquifer recharge in Bangladesh’s drought-prone Barind Tract.',
   currentRole: {
     title: 'Assistant Professor and Head',
     org: 'Department of Civil Engineering, Prime University',

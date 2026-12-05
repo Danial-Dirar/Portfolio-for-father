@@ -21,14 +21,14 @@ const schibsted = Schibsted_Grotesk({
 const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
 const title = 'Dr Md. Iquebal Hossain — groundwater and managed aquifer recharge';
 const description =
-  'Water resources engineer and researcher. Thirty-one years at BMDA, PhD on managed aquifer recharge in the Barind Tract, now Head of Civil Engineering at Prime University, Dhaka.';
+  'Civil engineer specialising in groundwater and irrigation. Thirty-one years at BMDA, PhD on managed aquifer recharge in the Barind Tract, now Head of Civil Engineering at Prime University, Dhaka.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: '%s — Dr Md. Iquebal Hossain' },
   description,
   authors: [{ name: profile.name }],
-  keywords: ['managed aquifer recharge', 'groundwater', 'Barind Tract', 'irrigation', 'IWRM', 'BMDA', 'Bangladesh', 'water resources engineering'],
+  keywords: ['managed aquifer recharge', 'groundwater', 'Barind Tract', 'irrigation', 'IWRM', 'BMDA', 'Bangladesh', 'civil engineering'],
   openGraph: {
     type: 'profile',
     title,
