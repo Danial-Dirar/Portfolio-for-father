@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+.env*
+!.env.example
+.ui-check
+*.tsbuildinfo
+apps/api/data/messages.jsonl
