@@ -57,34 +57,34 @@ const SECTIONS = [
 
 /** The photograph each part of the page shows in the window. */
 const SCENES: Record<string, string> = {
-  intro: 'portrait-formal',
+  intro: 'prime-ai-seminar',
   about: 'in-the-paddy',
   research: 'barind-flipchart',
-  step1: 'farmer-paddy',
-  step2: 'canal-reexcavation',
-  step3: 'lab-students',
-  step4: 'barind-field-visit',
+  step1: 'dtw-pump-house',
+  step2: 'barind-field-visit',
+  step3: 'pond-users-meeting',
+  step4: 'canal-bridge',
   publications: 'renew-session',
-  career: 'canal-bridge',
-  teaching: 'prime-ai-seminar',
-  field: 'traditional-lift',
-  contact: 'paddy-horizon',
+  career: 'bmda-farewell',
+  teaching: 'prime-teachers-reception',
+  field: 'ceremony-speech',
+  contact: 'welcome-flowers',
 };
 
 /** Where to crop each scene in a tall frame, so the person or the subject stays in view. */
 const FOCUS: Record<string, string> = {
-  'portrait-formal': '50% 20%',
+  'prime-ai-seminar': '30% 40%',
   'in-the-paddy': '66% 50%',
   'barind-flipchart': '90% 50%',
-  'farmer-paddy': '42% 50%',
-  'canal-reexcavation': '40% 50%',
-  'lab-students': '16% 50%',
+  'dtw-pump-house': '45% 50%',
   'barind-field-visit': '52% 50%',
-  'renew-session': '57% 50%',
+  'pond-users-meeting': '35% 50%',
   'canal-bridge': '36% 50%',
-  'prime-ai-seminar': '40% 40%',
-  'traditional-lift': '50% 50%',
-  'paddy-horizon': '50% 50%',
+  'renew-session': '57% 50%',
+  'bmda-farewell': '48% 50%',
+  'prime-teachers-reception': '62% 50%',
+  'ceremony-speech': '68% 50%',
+  'welcome-flowers': '56% 50%',
 };
 
 const idOf = (p: Photo) => p.src.replace(/^\/photos\//, '').replace(/\.jpg$/, '');
