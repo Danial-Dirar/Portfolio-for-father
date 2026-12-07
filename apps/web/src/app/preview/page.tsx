@@ -23,6 +23,11 @@ const DIRECTIONS = [
     name: 'D. Monograph with a water table',
     idea: 'B’s calm book layout, with one idea from the first version: the contents are drawn as a borehole log and a water-table marker sinks through it as you read.',
   },
+  {
+    href: '/preview/window',
+    name: 'E. Picture window',
+    idea: 'Half the screen is one large photograph that changes with what you are reading, filling from the bottom like a well. New photos, a new typeface, the whole site.',
+  },
 ];
 
 export default function PreviewIndex() {
