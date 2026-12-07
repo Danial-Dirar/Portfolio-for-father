@@ -9,12 +9,6 @@ export const portraits = {
   field: p('portrait-field', 1800, 1796, 'Dr Hossain outdoors in a light blue shirt, glass building behind him', 'Dr Md. Iquebal Hossain'),
 };
 
-export const landscapes = {
-  canal: p('barind-canal', 1800, 810, 'An irrigation canal running straight between bright green rice fields under a blue sky', 'A re-excavated canal holding monsoon water between Aman paddies', 'Barind Tract'),
-  horizon: p('paddy-horizon', 1800, 810, 'Flat green paddy stretching to a hazy horizon', 'Paddy to the horizon', 'Northwest Bangladesh'),
-  farmer: p('farmer-paddy', 1800, 1012, 'A farmer in a straw hat checking ripening rice', 'Ripening rice, the reason every drop is counted', 'Barind Tract'),
-};
-
 /**
  * The photo archive. Since 7 December 2026 it uses only the photographs the
  * family supplied in that batch; captions say only what the photo or its

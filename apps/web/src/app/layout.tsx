@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
+import { Public_Sans, Source_Serif_4 } from 'next/font/google';
 import { profile } from '@iqh/content';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import './globals.css';
 
-const newsreader = Newsreader({
-  variable: '--font-newsreader',
+const serif = Source_Serif_4({
+  variable: '--font-source-serif',
   subsets: ['latin'],
   axes: ['opsz'],
   style: ['normal', 'italic'],
   display: 'swap',
 });
 
-const schibsted = Schibsted_Grotesk({
-  variable: '--font-schibsted',
+const sans = Public_Sans({
+  variable: '--font-public-sans',
   subsets: ['latin'],
   display: 'swap',
 });
@@ -41,10 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eef0ea' },
-    { media: '(prefers-color-scheme: dark)', color: '#10242b' },
-  ],
+  themeColor: '#ffffff',
 };
 
 const personJsonLd = {
@@ -65,7 +62,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${schibsted.variable} antialiased`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} antialiased`}>
       <body>
         <a
           href="#main"
