@@ -28,6 +28,11 @@ const DIRECTIONS = [
     name: 'E. Picture window',
     idea: 'Half the screen is one large photograph that changes with what you are reading, filling from the bottom like a well. New photos, a new typeface, the whole site.',
   },
+  {
+    href: '/preview/clear',
+    name: 'F. Clear profile',
+    idea: 'A straightforward professional profile: top navigation, his photographs up front, key figures, a research stepper, a career timeline and a filterable photo gallery. Only the new photographs.',
+  },
 ];
 
 export default function PreviewIndex() {

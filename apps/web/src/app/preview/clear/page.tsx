@@ -1,0 +1,470 @@
+import Image from 'next/image';
+import type { CSSProperties, ReactNode } from 'react';
+import { Public_Sans, Source_Serif_4 } from 'next/font/google';
+import type { Organisation, Photo } from '@iqh/content';
+import { getCareer, getGallery, getProfile, getPublications } from '@/lib/data';
+import { NavBar, PhotoGallery, ResearchTabs } from '@/components/preview/ClearParts';
+import { CitationChart } from '@/components/CitationChart';
+import { ContactForm } from '@/components/ContactForm';
+import { PublicationExplorer } from '@/components/PublicationExplorer';
+
+export const metadata = { title: 'Direction F: Clear profile', robots: { index: false } };
+
+const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], style: ['normal', 'italic'], variable: '--font-f-serif', display: 'swap' });
+const sans = Public_Sans({ subsets: ['latin'], variable: '--font-f-sans', display: 'swap' });
+
+/* White page, navy ink, Bangladesh green. Shared components read these tokens. */
+const page = {
+  '--surface': '#ffffff',
+  '--surface-2': '#f3f6f4',
+  '--rule': '#dfe5e2',
+  '--text': '#13243a',
+  '--text-soft': '#556270',
+  '--accent': '#0a6b4c',
+  '--accent-text': '#0a6b4c',
+  '--recharge': '#0a6b4c',
+  '--recharge-soft': '#e5f2ec',
+  '--clay-text': '#8a5a1c',
+  '--font-newsreader': 'var(--font-f-serif)',
+  '--font-schibsted': 'var(--font-f-sans)',
+  fontFamily: 'var(--font-f-sans), ui-sans-serif, system-ui, sans-serif',
+  fontFeatureSettings: "'kern', 'liga', 'lnum'",
+} as CSSProperties;
+
+const greenCard = {
+  '--deep': '#0a5c42',
+  '--deep-2': '#0c6a4c',
+  '--deep-ink': '#f1f8f4',
+  '--deep-soft': '#b9dccb',
+  '--aqua': '#f1f8f4',
+} as CSSProperties;
+
+const NAV = [
+  { id: 'about', label: 'About' },
+  { id: 'research', label: 'Research' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'teaching', label: 'Teaching' },
+  { id: 'gallery', label: 'Photos' },
+];
+
+const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
+const h2 = 'font-serif text-[clamp(2rem,3.4vw,2.8rem)] font-semibold leading-[1.1] tracking-[-0.015em]';
+const lead = 'mt-4 max-w-[62ch] text-[1.1rem] leading-[1.7] text-[#556270]';
+
+function Heading({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div>
+      <h2 className={h2}>{title}</h2>
+      {children && <p className={lead}>{children}</p>}
+    </div>
+  );
+}
+
+function Shot({ photo, className, sizes, focus }: { photo: Photo; className?: string; sizes: string; focus?: string }) {
+  return (
+    <figure className={className}>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#e8eeeb]">
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: focus }} />
+      </div>
+      <figcaption className="mt-2.5 text-[0.92rem] leading-snug text-[#556270]">
+        {photo.caption}
+        {photo.place ? <span className="text-[#8a96a3]">. {photo.place}</span> : null}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** One organisation on the timeline, with its roles. */
+function TimelineEntry({ org, highlight }: { org: Organisation; highlight?: boolean }) {
+  return (
+    <li className="relative pb-12 pl-10 last:pb-0 sm:pl-14">
+      <span
+        aria-hidden="true"
+        className={`absolute left-0 top-1.5 grid size-[1.375rem] place-items-center rounded-full border-2 bg-white ${highlight ? 'border-[#0a6b4c]' : 'border-[#9fb0a9]'}`}
+      >
+        {highlight && <span className="size-2 rounded-full bg-[#0a6b4c]" />}
+      </span>
+      <p className="text-[0.95rem] font-medium text-[#0a6b4c]">
+        {org.start} to {org.end}
+      </p>
+      <h3 className="mt-1 font-serif text-[1.45rem] font-semibold leading-snug">{org.name}</h3>
+      {org.place && <p className="text-[0.95rem] text-[#556270]">{org.place}</p>}
+      <ol className="mt-4 grid gap-3">
+        {org.roles.map((r) => (
+          <li key={r.title + r.start} className="rounded-xl border border-[#dfe5e2] bg-white p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="font-semibold leading-snug">
+                {r.title}
+                {r.unit ? <span className="font-normal text-[#556270]">, {r.unit}</span> : null}
+              </p>
+              <p className="text-[0.88rem] text-[#6b7785]">{r.start === r.end ? r.start : `${r.start} to ${r.end}`}</p>
+            </div>
+            {r.points[0] && <p className="mt-2 text-[0.98rem] leading-relaxed text-[#3c4a59]">{r.points[0]}</p>}
+          </li>
+        ))}
+      </ol>
+    </li>
+  );
+}
+
+export default async function ClearPreview() {
+  const [{ profile, ledger, rechargeSteps, citationsByYear }, pubs, career, gallery] = await Promise.all([
+    getProfile(),
+    getPublications(),
+    getCareer(),
+    getGallery(),
+  ]);
+
+  const photos = new Map(gallery.stories.flatMap((s) => s.photos).map((p) => [p.src.slice(8, -4), p]));
+  const photo = (id: string) => photos.get(id)!;
+  const featured = pubs.items.filter((p) => p.featured);
+  const refs = Object.fromEntries(pubs.items.map((p) => [p.id, { title: p.title, doi: p.doi, venue: p.venue, year: p.year }]));
+  const m = profile.metrics;
+  const partialYear = citationsByYear[citationsByYear.length - 1]?.year ?? 2026;
+
+  const figures = [
+    { figure: ledger[0]?.figure ?? '31 years', text: 'at BMDA, from field office to Additional Chief Engineer' },
+    { figure: ledger[1]?.figure ?? '4,100', text: 'deep tube wells given prepaid metering under his project' },
+    { figure: String(pubs.count), text: 'publications, from journal articles to technical reports' },
+    { figure: String(m?.citations ?? ''), text: `citations on Google Scholar, h-index ${m?.hIndex ?? ''}` },
+  ];
+
+  return (
+    <div style={page} className={`${serif.variable} ${sans.variable} min-h-svh bg-white text-[#13243a] [color-scheme:light]`}>
+      <NavBar name="Dr Md. Iquebal Hossain" items={NAV} />
+
+      <main id="top">
+        {/* Hero */}
+        <section className={`${wrap} grid items-center gap-12 pb-16 pt-12 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:pb-24 md:pt-20 lg:gap-16`}>
+          <div>
+            <p className="hero-fade inline-flex items-center gap-2 rounded-full bg-[#e5f2ec] px-3.5 py-1.5 text-[0.9rem] font-medium text-[#0a6b4c]" style={{ '--i': 0 } as CSSProperties}>
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#0a6b4c]" />
+              Head, Department of Civil Engineering, Prime University
+            </p>
+            <h1
+              className="hero-fade mt-6 font-serif text-[clamp(2.7rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]"
+              style={{ '--i': 1 } as CSSProperties}
+            >
+              Md. Iquebal Hossain, PhD
+            </h1>
+            <p className="hero-fade mt-5 text-[clamp(1.2rem,2vw,1.5rem)] font-medium leading-snug text-[#0a6b4c]" style={{ '--i': 2 } as CSSProperties}>
+              {profile.title}
+            </p>
+            <p className="hero-fade mt-5 max-w-[52ch] text-[1.1rem] leading-[1.7] text-[#556270]" style={{ '--i': 3 } as CSSProperties}>
+              {profile.headline}
+            </p>
+            <div className="hero-fade mt-8 flex flex-wrap gap-3" style={{ '--i': 4 } as CSSProperties}>
+              <a href="#contact" className="inline-flex h-12 items-center rounded-full bg-[#0a6b4c] px-6 font-medium text-white transition-colors hover:bg-[#085a40]">
+                Get in touch
+              </a>
+              <a
+                href="#publications"
+                className="inline-flex h-12 items-center rounded-full border border-[#13243a] px-6 font-medium transition-colors hover:bg-[#13243a] hover:text-white"
+              >
+                See publications
+              </a>
+            </div>
+            <ul className="hero-fade mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]" style={{ '--i': 5 } as CSSProperties}>
+              {profile.links.slice(0, 4).map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noreferrer" className="text-[#3c4a59] underline decoration-[#c4cfca] underline-offset-4 hover:text-[#0a6b4c] hover:decoration-[#0a6b4c]">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[30rem] pb-10 md:pb-14">
+            <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#e8eeeb]">
+              <Image
+                src={photo('prime-ai-seminar').src}
+                alt={photo('prime-ai-seminar').alt}
+                fill
+                preload
+                quality={85}
+                sizes="(min-width: 768px) 480px, 90vw"
+                className="object-cover"
+                style={{ objectPosition: '28% 40%' }}
+              />
+            </div>
+            <figure className="hero-card absolute -left-4 bottom-0 w-[58%] rounded-2xl bg-white p-2 shadow-[0_18px_40px_-12px_rgba(19,36,58,0.35)] sm:-left-10">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                <Image src={photo('in-the-paddy').src} alt={photo('in-the-paddy').alt} fill sizes="280px" className="object-cover" style={{ objectPosition: '66% 50%' }} />
+              </div>
+              <figcaption className="px-1.5 pb-1 pt-2 text-[0.85rem] leading-snug text-[#556270]">In the field, Barind Tract</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* Key figures */}
+        <section aria-label="Key figures" className="border-y border-[#dfe5e2] bg-[#f3f6f4]">
+          <ul className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
+            {figures.map((f) => (
+              <li key={f.text}>
+                <p className="font-serif text-[clamp(2rem,3.4vw,2.7rem)] font-semibold leading-none text-[#0a6b4c]">{f.figure}</p>
+                <p className="mt-2 max-w-[26ch] text-[0.95rem] leading-snug text-[#3c4a59]">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* About */}
+        <section id="about" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <Heading title="About" />
+              <div className="mt-6 space-y-5 text-[1.1rem] leading-[1.75] text-[#3c4a59]">
+                {profile.summary.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </div>
+            <div className="grid content-start gap-5">
+              <div className="rounded-2xl border border-[#dfe5e2] p-6">
+                <h3 className="font-serif text-[1.3rem] font-semibold">Areas of work</h3>
+                <ul className="mt-4 grid gap-2.5">
+                  {profile.interests.map((i) => (
+                    <li key={i} className="flex gap-3 leading-snug">
+                      <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-[#0a6b4c]" />
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-[#dfe5e2] p-6">
+                <h3 className="font-serif text-[1.3rem] font-semibold">Education</h3>
+                <ol className="mt-4 grid gap-4">
+                  {career.education.map((e) => (
+                    <li key={e.degree}>
+                      <p className="font-semibold leading-snug">{e.degree}</p>
+                      <p className="text-[0.95rem] text-[#556270]">
+                        {e.institution}, {e.year}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-6 sm:grid-cols-3">
+            <Shot photo={photo('canal-bridge')} focus="36% 50%" sizes="(min-width: 640px) 360px, 100vw" />
+            <Shot photo={photo('barind-field-visit')} sizes="(min-width: 640px) 360px, 100vw" />
+            <Shot photo={photo('barind-flipchart')} focus="80% 50%" sizes="(min-width: 640px) 360px, 100vw" />
+          </div>
+        </section>
+
+        {/* Research */}
+        <section id="research" className="scroll-mt-16 bg-[#13243a] py-20 text-white md:py-28">
+          <div className={wrap}>
+            <h2 className={h2}>Putting water back under the Barind</h2>
+            <p className="mt-4 max-w-[62ch] text-[1.1rem] leading-[1.7] text-[#c3cfdb]">
+              The Barind Tract grows rice on water pumped from below, and the water table has been falling for decades. His research on managed
+              aquifer recharge asks how to return monsoon water to that aquifer at a scale that matters. Choose a step.
+            </p>
+            <ResearchTabs steps={rechargeSteps} refs={refs} />
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
+          <Heading title="Experience">Thirty-one years in government engineering, and now the head of a university department.</Heading>
+          <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+            <ol className="timeline relative">
+              <span aria-hidden="true" className="absolute bottom-2 left-[0.625rem] top-3 w-0.5 bg-[#dfe5e2]">
+                <span className="timeline-fill absolute inset-0 origin-top bg-[#0a6b4c]" />
+              </span>
+              {career.academic.map((org, i) => (
+                <TimelineEntry key={org.name} org={org} highlight={i === 0} />
+              ))}
+              <TimelineEntry org={career.bmda} />
+              <TimelineEntry org={career.earlyCareer} />
+            </ol>
+            <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
+              <Shot photo={photo('bmda-farewell')} focus="48% 50%" sizes="320px" />
+              <div className="rounded-2xl bg-[#f3f6f4] p-6">
+                <h3 className="font-serif text-[1.2rem] font-semibold">Groundwater models he supervised</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-[#556270]">
+                  {career.modellingStudies.length} regional studies with the Institute of Water Modelling, {career.modellingStudies[0]?.years.slice(0, 4)} to{' '}
+                  {career.modellingStudies[career.modellingStudies.length - 1]?.years.slice(-4)}.
+                </p>
+                <details className="mt-3">
+                  <summary className="cursor-pointer text-[0.95rem] font-medium text-[#0a6b4c]">Show the studies</summary>
+                  <ol className="mt-3 grid gap-2.5 text-[0.92rem] leading-snug text-[#3c4a59]">
+                    {career.modellingStudies.map((s) => (
+                      <li key={s.title}>
+                        {s.title} <span className="text-[#8a96a3]">({s.years})</span>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* Publications */}
+        <section id="publications" className="scroll-mt-16 border-t border-[#dfe5e2] bg-[#f3f6f4] py-20 md:py-28">
+          <div className={wrap}>
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-end">
+              <Heading title="Publications">
+                {pubs.count} publications on groundwater, irrigation and recharge. A selection is below; the full list can be searched.
+              </Heading>
+              <div className="rounded-2xl bg-white p-5">
+                <CitationChart data={citationsByYear} partialYear={partialYear} />
+              </div>
+            </div>
+
+            <ul className="mt-12 grid gap-5 md:grid-cols-2">
+              {featured.map((p) => (
+                <li key={p.id} className="flex flex-col rounded-2xl border border-[#dfe5e2] bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-14px_rgba(19,36,58,0.3)]">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#556270]">
+                    <span className="rounded-full bg-[#e5f2ec] px-2.5 py-0.5 font-medium text-[#0a6b4c]">{p.year}</span>
+                    {typeof p.citations === 'number' && p.citations > 0 && <span>Cited by {p.citations}</span>}
+                  </p>
+                  <h3 className="mt-3 font-serif text-[1.25rem] font-semibold leading-snug [overflow-wrap:anywhere]">{p.title}</h3>
+                  <p className="mt-1.5 text-[0.95rem] italic text-[#556270]">{p.venue}</p>
+                  {p.summary && <p className="mt-3 leading-relaxed text-[#3c4a59]">{p.summary}</p>}
+                  {p.doi && (
+                    <a
+                      href={`https://doi.org/${p.doi}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-auto inline-flex w-fit pt-5 font-medium text-[#0a6b4c] underline decoration-[#0a6b4c]/30 underline-offset-4 hover:decoration-[#0a6b4c]"
+                    >
+                      Read the paper<span className="sr-only">: {p.title}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <details className="group mt-10 rounded-2xl border border-[#dfe5e2] bg-white">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
+                <span className="font-serif text-[1.3rem] font-semibold">Search all {pubs.count} publications</span>
+                <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-[#cfd8d4] text-xl leading-none transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="px-6 pb-6">
+                <PublicationExplorer initial={pubs.items} />
+              </div>
+            </details>
+          </div>
+        </section>
+
+        {/* Teaching and service */}
+        <section id="teaching" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
+          <Heading title="Teaching and service">He teaches undergraduate civil engineering, supervises research on groundwater and sits on national committees.</Heading>
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+              <h3 className="font-serif text-[1.3rem] font-semibold">Courses</h3>
+              <ul className="mt-4 grid gap-2.5">
+                {career.courses.map((c) => (
+                  <li key={c} className="flex gap-3 leading-snug">
+                    <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-[#0a6b4c]" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+              <h3 className="font-serif text-[1.3rem] font-semibold">Supervision</h3>
+              <ul className="mt-4 grid gap-5">
+                {career.supervision.map((s) => (
+                  <li key={s.title}>
+                    <p className="font-semibold leading-snug">{s.title}</p>
+                    <p className="mt-1.5 text-[0.97rem] leading-relaxed text-[#3c4a59]">{s.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+              <h3 className="font-serif text-[1.3rem] font-semibold">Committees and memberships</h3>
+              <ul className="mt-4 grid gap-4">
+                {career.service.map((s) => (
+                  <li key={s.role + s.body}>
+                    <p className="font-semibold leading-snug">{s.role}</p>
+                    <p className="mt-1 text-[0.95rem] leading-relaxed text-[#3c4a59]">{s.body}</p>
+                    <p className="mt-0.5 text-[0.88rem] text-[#6b7785]">{s.date}</p>
+                  </li>
+                ))}
+                {career.memberships.map((ms) => (
+                  <li key={ms.id}>
+                    <p className="font-semibold leading-snug">{ms.title}</p>
+                    <p className="mt-1 text-[0.95rem] leading-relaxed text-[#3c4a59]">{ms.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <details className="mt-5 rounded-2xl border border-[#dfe5e2] p-6">
+            <summary className="cursor-pointer font-serif text-[1.2rem] font-semibold">Professional training ({career.training.length} courses)</summary>
+            <ol className="mt-4 grid gap-3 md:grid-cols-2 md:gap-x-10">
+              {career.training.map((t) => (
+                <li key={t.title + t.date} className="leading-snug">
+                  {t.title}
+                  <span className="block text-[0.92rem] text-[#6b7785]">
+                    {t.provider}, {t.date}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </section>
+
+        {/* Photos */}
+        <section id="gallery" className="scroll-mt-16 border-t border-[#dfe5e2] bg-[#f3f6f4] py-20 md:py-28">
+          <div className={wrap}>
+            <Heading title="Photos" />
+            <PhotoGallery stories={gallery.stories} />
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
+          <div style={greenCard} className="on-deep grid gap-10 overflow-hidden rounded-[1.75rem] bg-deep p-7 text-deep-ink sm:p-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-14 lg:p-14">
+            <div>
+              <h2 className={h2}>Get in touch</h2>
+              <p className="mt-4 max-w-[44ch] text-[1.1rem] leading-[1.7] text-deep-soft">
+                For research collaboration, student supervision, consulting on groundwater and irrigation, or an invitation to speak.
+              </p>
+              <ul className="mt-8 grid gap-2 text-[1.05rem]">
+                {profile.emails.map((e) => (
+                  <li key={e}>
+                    <a href={`mailto:${e}`} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                      {e}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-[0.95rem] leading-relaxed text-deep-soft">
+                {profile.currentRole.title}
+                <br />
+                {profile.currentRole.org}, {profile.currentRole.place}
+              </p>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#dfe5e2]">
+        <div className={`${wrap} flex flex-col gap-3 py-8 text-[0.92rem] text-[#556270] sm:flex-row sm:items-center sm:justify-between`}>
+          <p>© 2026 Md. Iquebal Hossain. Preview F.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {profile.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noreferrer" className="hover:text-[#0a6b4c]">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
+    </div>
+  );
+}
