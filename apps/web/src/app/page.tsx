@@ -5,6 +5,7 @@ import { getCareer, getGallery, getProfile, getPublications } from '@/lib/data';
 import { NavBar } from '@/components/NavBar';
 import { ResearchTabs } from '@/components/ResearchTabs';
 import { PhotoGallery } from '@/components/PhotoGallery';
+import { ProfileLinks } from '@/components/ProfileLinks';
 import { CitationChart } from '@/components/CitationChart';
 import { ContactForm } from '@/components/ContactForm';
 import { PublicationExplorer } from '@/components/PublicationExplorer';
@@ -135,15 +136,9 @@ export default async function Home() {
                 See publications
               </a>
             </div>
-            <ul className="hero-fade mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]" style={{ '--i': 5 } as CSSProperties}>
-              {profile.links.slice(0, 4).map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noreferrer" className="text-[#3c4a59] underline decoration-[#c4cfca] underline-offset-4 hover:text-[#0a6b4c] hover:decoration-[#0a6b4c]">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="hero-fade mt-8" style={{ '--i': 5 } as CSSProperties}>
+              <ProfileLinks links={profile.links.filter((l) => l.kind !== 'other')} />
+            </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-[30rem] pb-10 md:pb-14">
