@@ -1,4 +1,4 @@
-import type { Education, Organisation, Service, Training } from './types.js';
+import type { Education, Membership, ModellingStudy, Organisation, Service, Supervision, Training } from './types.js';
 
 export const education: Education[] = [
   {
@@ -215,7 +215,7 @@ export const earlyCareer: Organisation = {
   ],
 };
 
-export const modellingStudies: { title: string; years: string }[] = [
+export const modellingStudies: ModellingStudy[] = [
   { title: 'Groundwater Model Study for Deep Tube Well Installation Project in Barind Area', years: '2004–2006' },
   { title: 'Groundwater Resource Study and Decision Support System Development of Thakurgaon, Panchagarh, Dinajpur and Joypurhat Districts', years: '2007–2009' },
   { title: 'Determination of Hydro-geological Parameters for Different Regions of Bangladesh, Phase I', years: '2008–2011' },
@@ -237,7 +237,7 @@ export const courses: string[] = [
   'Professional Practice, Engineering Ethics, and Communication',
 ];
 
-export const supervision: { title: string; body: string; date?: string }[] = [
+export const supervision: Supervision[] = [
   {
     title: 'Joint supervisor, MS thesis — Department of Geology, University of Dhaka',
     body: 'Spatiotemporal Assessment of Groundwater Irrigation Sustainability in the High Barind and Ganges-Mahananda Floodplain of Northwestern Bangladesh, with Prof. Dr. Kazi Matin Uddin Ahmed. A journal paper is in preparation.',
@@ -277,7 +277,7 @@ export const service: Service[] = [
   { role: 'Member, Industrial Advisory Panel', body: 'Department of Civil Engineering, BAUET', date: '2025' },
 ];
 
-export const memberships: { title: string; body: string; id: string }[] = [
+export const memberships: Membership[] = [
   { title: 'Fellow', body: 'Institution of Engineers, Bangladesh (IEB)', id: 'F/9563' },
   { title: 'Member', body: 'International Water Resources Association (IWRA)', id: '3268777' },
 ];

@@ -14,6 +14,8 @@ describe('Portfolio API (e2e)', () => {
   beforeEach(async () => {
     dir = await mkdtemp(join(tmpdir(), 'iqh-'));
     process.env.CONTACT_STORE = join(dir, 'messages.jsonl');
+    process.env.CONTENT_FILE = join(dir, 'content.json');
+    process.env.UPLOAD_DIR = join(dir, 'uploads');
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
@@ -25,6 +27,8 @@ describe('Portfolio API (e2e)', () => {
     await app.close();
     await rm(dir, { recursive: true, force: true });
     delete process.env.CONTACT_STORE;
+    delete process.env.CONTENT_FILE;
+    delete process.env.UPLOAD_DIR;
   });
 
   it('returns the profile with Scholar metrics', async () => {

@@ -112,6 +112,83 @@ export interface Position {
   current: boolean;
 }
 
+/** A headline number on the home page, with the sentence that explains it. */
+export interface LedgerEntry {
+  figure: string;
+  text: string;
+}
+
+export interface RechargeStep {
+  title: string;
+  body: string;
+  figure?: string;
+  figureLabel?: string;
+  /** Publication id the step cites, e.g. "J4". */
+  ref?: string;
+}
+
+export interface YearCount {
+  year: number;
+  count: number;
+}
+
+export interface ModellingStudy {
+  title: string;
+  years: string;
+}
+
+export interface Supervision {
+  title: string;
+  body: string;
+  date?: string;
+}
+
+export interface Membership {
+  title: string;
+  body: string;
+  id: string;
+}
+
+export interface Career {
+  education: Education[];
+  academic: Organisation[];
+  bmda: Organisation;
+  earlyCareer: Organisation;
+  modellingStudies: ModellingStudy[];
+  courses: string[];
+  supervision: Supervision[];
+  training: Training[];
+  service: Service[];
+  memberships: Membership[];
+}
+
+/** A photo placed in a fixed spot on the home page; `focus` is its CSS object-position. */
+export interface PagePhoto extends Photo {
+  focus?: string;
+}
+
+export const pagePhotoSlots = ['hero', 'heroInset', 'research1', 'research2', 'research3', 'career'] as const;
+export type PagePhotoSlot = (typeof pagePhotoSlots)[number];
+
+export interface Portraits {
+  /** Used when the site is shared (Open Graph) and in search results. */
+  formal: Photo;
+  field: Photo;
+}
+
+/** Everything the admin can edit, stored by the API as one document. */
+export interface SiteContent {
+  profile: Profile;
+  ledger: LedgerEntry[];
+  rechargeSteps: RechargeStep[];
+  citationsByYear: YearCount[];
+  portraits: Portraits;
+  pagePhotos: Record<PagePhotoSlot, PagePhoto>;
+  career: Career;
+  publications: Publication[];
+  stories: PhotoStory[];
+}
+
 export interface Profile {
   name: string;
   honorific: string;

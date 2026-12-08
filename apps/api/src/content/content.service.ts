@@ -1,26 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import {
-  academic,
-  bmda,
-  citationsByYear,
-  courses,
-  earlyCareer,
-  education,
-  ledger,
-  memberships,
-  modellingStudies,
-  portraits,
-  profile,
-  publications,
-  rechargeSteps,
-  service,
-  stories,
-  supervision,
-  training,
-  type Publication,
-  type PublicationKind,
-  type Topic,
-} from '@iqh/content';
+import type { Publication, PublicationKind, Topic } from '@iqh/content';
+import { ContentStore } from './content.store.js';
 
 export interface PublicationQuery {
   q?: string;
@@ -34,7 +14,14 @@ const normalise = (value: string) =>
 
 @Injectable()
 export class ContentService {
+  constructor(private readonly store: ContentStore) {}
+
+  private get c() {
+    return this.store.content;
+  }
+
   getProfile() {
+    const { profile, ledger, rechargeSteps, citationsByYear, portraits } = this.c;
     return { profile, ledger, rechargeSteps, citationsByYear, portraits };
   }
 
@@ -51,7 +38,7 @@ export class ContentService {
       ? normalise(query.q).split(/\s+/).filter(Boolean)
       : [];
 
-    return publications
+    return this.c.publications
       .filter((p) => (query.kind ? p.kind === query.kind : true))
       .filter((p) => (query.topic ? p.topics.includes(query.topic) : true))
       .filter((p) => (query.featured ? p.featured === true : true))
@@ -78,7 +65,7 @@ export class ContentService {
   }
 
   findPublication(id: string): Publication {
-    const found = publications.find(
+    const found = this.c.publications.find(
       (p) => p.id.toLowerCase() === id.toLowerCase(),
     );
     if (!found) throw new NotFoundException(`No publication with id "${id}".`);
@@ -86,6 +73,7 @@ export class ContentService {
   }
 
   getPublicationStats() {
+    const { publications, profile, citationsByYear } = this.c;
     const byKind = publications.reduce<Record<string, number>>((acc, p) => {
       acc[p.kind] = (acc[p.kind] ?? 0) + 1;
       return acc;
@@ -99,21 +87,10 @@ export class ContentService {
   }
 
   getCareer() {
-    return {
-      education,
-      academic,
-      bmda,
-      earlyCareer,
-      modellingStudies,
-      courses,
-      supervision,
-      training,
-      service,
-      memberships,
-    };
+    return this.c.career;
   }
 
   getGallery() {
-    return { stories };
+    return { stories: this.c.stories, pagePhotos: this.c.pagePhotos };
   }
 }

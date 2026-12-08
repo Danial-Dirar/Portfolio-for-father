@@ -1,4 +1,4 @@
-import type { Photo, PhotoStory } from './types.js';
+import type { PagePhoto, PagePhotoSlot, Photo, PhotoStory } from './types.js';
 
 const p = (src: string, width: number, height: number, alt: string, caption: string, place?: string): Photo => ({
   src: `/photos/${src}.jpg`, width, height, alt, caption, place,
@@ -82,3 +82,19 @@ export const stories: PhotoStory[] = [
     ],
   },
 ];
+
+const fromStories = (name: string, extra: Partial<PagePhoto> = {}): PagePhoto => {
+  const found = stories.flatMap((s) => s.photos).find((ph) => ph.src === `/photos/${name}.jpg`);
+  if (!found) throw new Error(`No photo named ${name} in the stories`);
+  return { ...found, ...extra };
+};
+
+/** The photos placed in fixed spots on the home page. */
+export const pagePhotos: Record<PagePhotoSlot, PagePhoto> = {
+  hero: fromStories('prime-ai-seminar', { focus: '28% 40%' }),
+  heroInset: fromStories('in-the-paddy', { focus: '66% 50%', caption: 'In the field, Barind Tract' }),
+  research1: fromStories('canal-bridge', { focus: '36% 50%' }),
+  research2: fromStories('barind-field-visit'),
+  research3: fromStories('barind-flipchart', { focus: '80% 50%' }),
+  career: fromStories('bmda-farewell', { focus: '48% 50%' }),
+};

@@ -1,4 +1,4 @@
-import type { Profile } from './types.js';
+import type { LedgerEntry, Profile, RechargeStep, YearCount } from './types.js';
 
 export const profile: Profile = {
   name: 'Md. Iquebal Hossain',
@@ -52,7 +52,7 @@ export const profile: Profile = {
 };
 
 /** Google Scholar citations per year, read 5 December 2026 (2026 is a partial year). */
-export const citationsByYear: { year: number; count: number }[] = [
+export const citationsByYear: YearCount[] = [
   { year: 2018, count: 2 },
   { year: 2019, count: 1 },
   { year: 2020, count: 6 },
@@ -64,16 +64,14 @@ export const citationsByYear: { year: number; count: number }[] = [
   { year: 2026, count: 94 },
 ];
 
-/** Facts that carry the career, written as sentences rather than stat tiles. */
-export const ledger: { figure: string; text: string }[] = [
+/** The two hand-written numbers in the key figures band; the other two come from publications and citations. */
+export const ledger: LedgerEntry[] = [
   { figure: '31 years', text: 'at BMDA, from field office to Additional Chief Engineer' },
-  { figure: '4,100', text: 'deep tube wells fitted with smart-card prepaid metering, so farmers pay for the water they use' },
-  { figure: '2,500', text: 'tube well schemes moved onto buried pipes, cutting conveyance losses' },
-  { figure: '7', text: 'regional groundwater models built with the Institute of Water Modelling' },
+  { figure: '4,100', text: 'deep tube wells given prepaid metering under his project' },
 ];
 
 /** The recharge story, step by step. It is a real sequence, so it is numbered. */
-export const rechargeSteps: { title: string; body: string; figure?: string; figureLabel?: string; ref?: string }[] = [
+export const rechargeSteps: RechargeStep[] = [
   {
     title: 'The water table falls',
     body: 'The Barind gets far less rain than the rest of Bangladesh, and a clay cap fifteen metres thick or more lets little of it soak in. Deep tube wells turned the tract into a rice bowl and pulled the water table down year after year.',

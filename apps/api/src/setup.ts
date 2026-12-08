@@ -1,4 +1,5 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import { UPLOAD_PREFIX, uploadDir } from './admin/photos.service.js';
 
 /**
  * Express `trust proxy` value from TRUST_PROXY. Defaults to `loopback`: the
@@ -21,5 +22,16 @@ export function trustProxy(
 export function configureApp(app: NestExpressApplication) {
   app.set('trust proxy', trustProxy());
   app.setGlobalPrefix('api');
+  // Admin saves send whole sections (all publications, say), above the 100 kB default.
+  app.useBodyParser('json', { limit: '2mb' });
+  // Uploaded photos. Names carry a hash of the content, so they never change.
+  app.useStaticAssets(uploadDir(), {
+    prefix: UPLOAD_PREFIX,
+    immutable: true,
+    maxAge: '365d',
+    index: false,
+    dotfiles: 'deny',
+    fallthrough: false,
+  });
   return app;
 }
