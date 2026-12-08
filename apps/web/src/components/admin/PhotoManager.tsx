@@ -1,17 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from 'react';
-import type { PagePhoto, PagePhotoSlot, Photo, PhotoStory, Portraits } from '@iqh/content';
-import { saveContent, uploadPhoto } from '@/app/admin/actions';
-import type { SaveResult } from '@/lib/admin';
+import type { PagePhoto, PagePhotoSlot, Photo, PhotoStory, SiteContent } from '@iqh/content';
+import { photoUrl, UPLOAD_PREFIX, type SaveResult } from '@/lib/github';
+import { preparePhoto, PhotoError } from '@/lib/photo-upload';
+import { useAdmin } from './AdminProvider';
 import { button, dangerButton, input, primaryButton, quietButton } from './ui';
 
 /*
-  Every action on this page saves at once: there is no separate Save button.
-  After each save the server re-renders the page, so the props are always
-  what is stored.
+  Every action on this page saves at once (one commit on GitHub): there is
+  no separate Save button. The content shown is always what was last saved.
 */
 
 const SLOTS: { slot: PagePhotoSlot; label: string; where: string; aspect: string }[] = [
@@ -39,18 +38,9 @@ const slugify = (text: string) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 32) || 'album';
 
-export function PhotoManager({
-  stories,
-  pagePhotos,
-  portraits,
-  version,
-}: {
-  stories: PhotoStory[];
-  pagePhotos: Record<PagePhotoSlot, PagePhoto>;
-  portraits: Portraits;
-  version: number;
-}) {
-  const router = useRouter();
+export function PhotoManager() {
+  const { doc, save, reload } = useAdmin();
+  const { stories, pagePhotos, portraits } = doc.content;
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string; reload?: boolean } | null>(null);
   const [busy, startTransition] = useTransition();
@@ -62,7 +52,7 @@ export function PhotoManager({
       const result = await work();
       if (result.ok) {
         setDialog(null);
-        setStatus({ tone: 'ok', text: done });
+        setStatus({ tone: 'ok', text: `${done} The site shows it in about a minute.` });
       } else if (onError && result.reason !== 'conflict') {
         // The open dialog shows the reason next to the form.
         onError(result.message);
@@ -72,7 +62,9 @@ export function PhotoManager({
       }
     });
 
-  const saveStories = (next: PhotoStory[], done: string, onError?: (m: string) => void) => run(() => saveContent(version, { stories: next }), done, onError);
+  const saveChanges = (changes: Partial<SiteContent>, done: string, onError?: (m: string) => void) =>
+    run(() => save(changes, { message: `Photos: ${done}` }), done, onError);
+  const saveStories = (next: PhotoStory[], done: string, onError?: (m: string) => void) => saveChanges({ stories: next }, done, onError);
   const mapStory = (id: string, fn: (s: PhotoStory) => PhotoStory) => stories.map((s) => (s.id === id ? fn(s) : s));
 
   const movePhoto = (story: PhotoStory, index: number, to: number) => {
@@ -236,7 +228,10 @@ export function PhotoManager({
           >
             <span>{status.text}</span>
             {status.reload && (
-              <button type="button" className="font-semibold underline underline-offset-[3px]" onClick={() => router.refresh()}>
+              <button type="button" className="font-semibold underline underline-offset-[3px]" onClick={() => {
+                  setStatus(null);
+                  void reload();
+                }}>
                 Reload
               </button>
             )}
@@ -254,10 +249,36 @@ export function PhotoManager({
           busy={busy}
           onClose={() => setDialog(null)}
           onSubmit={(form, onError) => {
-            form.set('baseVersion', String(version));
             const t = dialog.target;
-            form.set('target', t.kind === 'story' ? `story:${t.id}` : t.kind === 'page' ? `page:${t.slot}` : 'portrait:formal');
-            run(() => uploadPhoto(form), t.kind === 'story' ? `Photo added to “${t.title}”.` : `${t.label}: photo replaced.`, onError);
+            const text = (name: string) => String(form.get(name) ?? '').trim();
+            const done = t.kind === 'story' ? `Photo added to “${t.title}”.` : `${t.label}: photo replaced.`;
+            run(
+              async (): Promise<SaveResult> => {
+                let prepared;
+                try {
+                  prepared = await preparePhoto(form.get('file') as File, text('caption'));
+                } catch (error) {
+                  return { ok: false, reason: 'invalid', message: error instanceof PhotoError ? error.message : 'The photo could not be prepared. Try again.' };
+                }
+                const photo: Photo = {
+                  src: prepared.src,
+                  width: prepared.width,
+                  height: prepared.height,
+                  alt: text('alt'),
+                  caption: text('caption'),
+                  place: text('place') || undefined,
+                };
+                const changes: Partial<SiteContent> =
+                  t.kind === 'story'
+                    ? { stories: mapStory(t.id, (s) => ({ ...s, photos: [...s.photos, photo] })) }
+                    : t.kind === 'page'
+                      ? { pagePhotos: { ...pagePhotos, [t.slot]: photo } }
+                      : { portraits: { ...portraits, formal: photo } };
+                return save(changes, { message: `Photos: ${done}`, files: [prepared.file] });
+              },
+              done,
+              onError,
+            );
           }}
         />
       )}
@@ -271,9 +292,9 @@ export function PhotoManager({
           onSubmit={(patch, onError) => {
             if (dialog.slot) {
               const slot = dialog.slot.slot;
-              run(() => saveContent(version, { pagePhotos: { ...pagePhotos, [slot]: { ...pagePhotos[slot], ...patch } } }), 'Saved.', onError);
+              saveChanges({ pagePhotos: { ...pagePhotos, [slot]: { ...pagePhotos[slot], ...patch } } }, `${dialog.slot.label}: saved.`, onError);
             } else if (dialog.portrait) {
-              run(() => saveContent(version, { portraits: { ...portraits, formal: { ...portraits.formal, ...patch } } }), 'Saved.', onError);
+              saveChanges({ portraits: { ...portraits, formal: { ...portraits.formal, ...patch } } }, 'Picture for sharing: saved.', onError);
             } else {
               saveStories(
                 mapStory(dialog.story!, (s) => ({ ...s, photos: s.photos.map((p) => (p.src === dialog.photo.src ? { ...p, ...patch } : p)) })),
@@ -293,7 +314,7 @@ export function PhotoManager({
             </div>
             <p>
               “{dialog.photo.caption}” will be taken off the site.
-              {dialog.photo.src.startsWith('/api/uploads/') ? ' The uploaded file is deleted too, so this cannot be undone.' : ''}
+              {dialog.photo.src.startsWith(UPLOAD_PREFIX) ? ' The uploaded file is deleted too; it stays in the site’s history on GitHub.' : ''}
             </p>
           </div>
           <div className="mt-6 flex flex-wrap justify-end gap-2">
@@ -360,7 +381,7 @@ export function PhotoManager({
 function Thumb({ photo, aspect, focus }: { photo: Photo; aspect: string; focus?: string }) {
   return (
     <div className="relative overflow-hidden rounded-lg bg-[#e8eeeb]" style={{ aspectRatio: aspect }}>
-      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 260px, 45vw" className="object-cover" style={{ objectPosition: focus }} />
+      <Image src={photoUrl(photo.src)} alt={photo.alt} fill sizes="(min-width: 1024px) 260px, 45vw" className="object-cover" style={{ objectPosition: focus }} />
     </div>
   );
 }
@@ -470,7 +491,7 @@ function UploadDialog({
           const form = new FormData(e.currentTarget);
           const file = form.get('file');
           if (!(file instanceof File) || file.size === 0) return setError('Choose a photo first.');
-          if (file.size > 25 * 1024 * 1024) return setError('That photo is larger than 25 MB. Choose a smaller one.');
+          if (file.size > 40 * 1024 * 1024) return setError('That photo is larger than 40 MB. Choose a smaller one.');
           if (!String(form.get('caption')).trim() || !String(form.get('alt')).trim()) return setError('Write a caption and a description.');
           setError(null);
           onSubmit(form, setError);
@@ -480,7 +501,7 @@ function UploadDialog({
           <label htmlFor={fileId} className="block font-medium">
             Photo
           </label>
-          <p className="text-[0.92rem] text-text-soft">JPG, PNG or WebP, up to 25 MB. It is resized for the web and its location data is removed.</p>
+          <p className="text-[0.92rem] text-text-soft">JPG, PNG or WebP, up to 40 MB. It is resized for the web in this browser, and its location and camera data are removed.</p>
           <input
             id={fileId}
             name="file"
@@ -566,7 +587,7 @@ function EditDialog({
                   setY(Math.round(((e.clientY - box.top) / box.height) * 100));
                 }}
               >
-                <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes="420px" className="h-auto w-full" />
+                <Image src={photoUrl(photo.src)} alt="" width={photo.width} height={photo.height} sizes="420px" className="h-auto w-full" />
                 <span
                   aria-hidden="true"
                   className="absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_2px_#0a6b4c]"
@@ -587,7 +608,7 @@ function EditDialog({
             <div>
               <p className="font-medium">How it will look</p>
               <div className="relative mt-2 overflow-hidden rounded-lg bg-[#e8eeeb]" style={{ aspectRatio: slot.aspect }}>
-                <Image src={photo.src} alt="" fill sizes="300px" className="object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
+                <Image src={photoUrl(photo.src)} alt="" fill sizes="300px" className="object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
               </div>
             </div>
           </div>

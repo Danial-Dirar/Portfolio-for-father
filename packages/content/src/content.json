@@ -1,0 +1,1608 @@
+{
+  "profile": {
+    "name": "Md. Iquebal Hossain",
+    "honorific": "PhD",
+    "shortName": "Dr Md. Iquebal Hossain",
+    "title": "Civil engineer specialising in groundwater and irrigation",
+    "headline": "A civil engineer who has spent three decades on groundwater, irrigation and managed aquifer recharge in Bangladesh’s drought-prone Barind Tract.",
+    "currentRole": {
+      "title": "Assistant Professor and Head",
+      "org": "Department of Civil Engineering, Prime University",
+      "place": "Dhaka",
+      "since": "January 2026"
+    },
+    "positions": [
+      {
+        "role": "Head, Department of Civil Engineering",
+        "org": "Prime University",
+        "href": "https://primeuniversity.ac.bd/",
+        "current": true
+      },
+      {
+        "role": "Former Additional Chief Engineer",
+        "org": "BMDA",
+        "orgFull": "Barind Multipurpose Development Authority",
+        "href": "https://bmda.gov.bd/",
+        "current": false
+      }
+    ],
+    "summary": [
+      "For thirty-one years he worked at the Barind Multipurpose Development Authority, rising from Assistant Engineer in a field office to Additional Chief Engineer in the planning wing. His work there spanned deep tube wells and buried-pipe networks, solar and prepaid irrigation, drinking water for villages, and the slow job of putting water back into a depleted aquifer.",
+      "His doctoral research at RUET produced an onsite treatment unit that cleans pond and canal water so it can be recharged underground without clogging the wells. He now heads the Department of Civil Engineering at Prime University in Dhaka, supervises theses on groundwater sustainability, and advises national working groups on the country’s groundwater future."
+    ],
+    "interests": [
+      "Managed aquifer recharge",
+      "Groundwater development and modelling",
+      "Irrigation and water management",
+      "Integrated water resources management",
+      "Water resources and environment"
+    ],
+    "emails": [
+      "mshnukali@gmail.com",
+      "iquebal_hossain@yahoo.com"
+    ],
+    "contactNote": "For research collaboration, student supervision, consulting on groundwater and irrigation, or an invitation to speak.",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "href": "https://scholar.google.com/citations?user=Euz_YFYAAAAJ&hl=en",
+        "kind": "scholar"
+      },
+      {
+        "label": "ResearchGate",
+        "href": "https://www.researchgate.net/profile/Md-Hossain-335",
+        "kind": "researchgate"
+      },
+      {
+        "label": "ORCID",
+        "href": "https://orcid.org/0009-0006-7111-3987",
+        "kind": "orcid"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/md-iquebal-hossain-phd-0395b966",
+        "kind": "linkedin"
+      },
+      {
+        "label": "Prime University profile",
+        "href": "https://primeuniversity.ac.bd/faculty-profile.php?id=39",
+        "kind": "other"
+      }
+    ],
+    "metrics": {
+      "source": "Google Scholar",
+      "asOf": "5 December 2026",
+      "citations": 390,
+      "hIndex": 12,
+      "i10Index": 14,
+      "url": "https://scholar.google.com/citations?user=Euz_YFYAAAAJ&hl=en"
+    }
+  },
+  "ledger": [
+    {
+      "figure": "31 years",
+      "text": "at BMDA, from field office to Additional Chief Engineer"
+    },
+    {
+      "figure": "4,100",
+      "text": "deep tube wells given prepaid metering under his project"
+    }
+  ],
+  "rechargeSteps": [
+    {
+      "title": "The water table falls",
+      "body": "The Barind gets far less rain than the rest of Bangladesh, and a clay cap fifteen metres thick or more lets little of it soak in. Deep tube wells turned the tract into a rice bowl and pulled the water table down year after year.",
+      "figure": "15 m+",
+      "figureLabel": "of clay above the aquifer",
+      "ref": "J9"
+    },
+    {
+      "title": "Catch the monsoon",
+      "body": "About 2,000 km of re-excavated canals, 750 check dams and more than 3,000 ponds now hold runoff that used to drain away. Where the Padma is close, river water is lifted twice onto the terraces so fields can be watered from the surface.",
+      "figure": "2,000 km",
+      "figureLabel": "of re-excavated canals",
+      "ref": "J8"
+    },
+    {
+      "title": "Clean it on site",
+      "body": "Muddy runoff clogged early recharge wells, cutting them from 48 to 2 litres a minute. His horizontal-flow treatment unit filters the water beside the pond and is restored by backwashing.",
+      "figure": "97%",
+      "figureLabel": "less turbidity after treatment",
+      "ref": "J3"
+    },
+    {
+      "title": "Send it down",
+      "body": "Treated water flows through recharge wells past the clay into the aquifer. At the field site the water table rose 2.01 m between 2015 and 2021, and 3,315 more sites have been mapped that could return 27 million cubic metres a year.",
+      "figure": "+2.01 m",
+      "figureLabel": "water table rise, 2015–2021",
+      "ref": "J4"
+    }
+  ],
+  "citationsByYear": [
+    {
+      "year": 2018,
+      "count": 2
+    },
+    {
+      "year": 2019,
+      "count": 1
+    },
+    {
+      "year": 2020,
+      "count": 6
+    },
+    {
+      "year": 2021,
+      "count": 31
+    },
+    {
+      "year": 2022,
+      "count": 51
+    },
+    {
+      "year": 2023,
+      "count": 57
+    },
+    {
+      "year": 2024,
+      "count": 56
+    },
+    {
+      "year": 2025,
+      "count": 70
+    },
+    {
+      "year": 2026,
+      "count": 94
+    }
+  ],
+  "portraits": {
+    "formal": {
+      "src": "/photos/portrait-formal.jpg",
+      "width": 1098,
+      "height": 1288,
+      "alt": "Portrait of Dr Md. Iquebal Hossain in a navy suit and blue tie",
+      "caption": "Dr Md. Iquebal Hossain"
+    },
+    "field": {
+      "src": "/photos/portrait-field.jpg",
+      "width": 1800,
+      "height": 1796,
+      "alt": "Dr Hossain outdoors in a light blue shirt, glass building behind him",
+      "caption": "Dr Md. Iquebal Hossain"
+    }
+  },
+  "pagePhotos": {
+    "hero": {
+      "src": "/photos/prime-ai-seminar.jpg",
+      "width": 1204,
+      "height": 1600,
+      "alt": "Dr Hossain at a lectern in front of a screen reading Seminar on Implications of Artificial Intelligence in Civil Engineering",
+      "caption": "Chairing the department’s seminar on artificial intelligence in civil engineering",
+      "place": "Prime University, 2 October 2026",
+      "focus": "28% 40%"
+    },
+    "heroInset": {
+      "src": "/photos/in-the-paddy.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt": "Dr Hossain in a pink checked shirt and a cap, standing alone in a green rice field that runs to the horizon",
+      "caption": "In the field, Barind Tract",
+      "focus": "66% 50%"
+    },
+    "research1": {
+      "src": "/photos/canal-bridge.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt": "Dr Hossain and a colleague reading papers on a concrete bridge over an irrigation channel, trees behind",
+      "caption": "Going through papers on a canal bridge during a site visit",
+      "place": "Barind Tract",
+      "focus": "36% 50%"
+    },
+    "research2": {
+      "src": "/photos/barind-field-visit.jpg",
+      "width": 1800,
+      "height": 1013,
+      "alt": "Six officials standing beside a lotus-covered pond on a field visit",
+      "caption": "Inspecting a re-excavated pond that now stores water for irrigation and recharge",
+      "place": "Barind Tract"
+    },
+    "research3": {
+      "src": "/photos/barind-flipchart.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Dr Hossain speaking into a microphone beside a flip chart headed Barind, colleagues seated at a round table",
+      "caption": "Leading the session on the Barind",
+      "place": "IWMI RENEW workshop, Dhaka",
+      "focus": "80% 50%"
+    },
+    "career": {
+      "src": "/photos/bmda-farewell.jpg",
+      "width": 1280,
+      "height": 597,
+      "alt": "Dr Hossain receiving a crest on a flower-decked stage under a farewell banner",
+      "caption": "Farewell from BMDA after 31 years",
+      "place": "Rajshahi",
+      "focus": "48% 50%"
+    }
+  },
+  "career": {
+    "education": [
+      {
+        "degree": "PhD in Civil Engineering",
+        "institution": "Rajshahi University of Engineering & Technology (RUET)",
+        "year": 2023,
+        "grade": "CGPA 3.88 / 4.00",
+        "thesis": "Development of Onsite Surface Water Treatment Unit for Managed Aquifer Recharge in Barind Area, Bangladesh",
+        "supervisor": "Prof. Dr. Md. Niamul Bari"
+      },
+      {
+        "degree": "MSc in Civil Engineering",
+        "institution": "Rajshahi University of Engineering & Technology (RUET)",
+        "year": 2011,
+        "grade": "CGPA 3.75 / 4.00",
+        "thesis": "Groundwater Modelling for Joypurhat District"
+      },
+      {
+        "degree": "BSc in Agricultural Engineering (Irrigation and Water Management)",
+        "institution": "Bangladesh Agricultural University (BAU), Mymensingh",
+        "year": 1991,
+        "grade": "Second Class, 9th position",
+        "thesis": "Irrigation Methods Suitable for Diversified Crops in Mymensingh District"
+      }
+    ],
+    "academic": [
+      {
+        "name": "Prime University",
+        "place": "Dhaka",
+        "start": "January 2026",
+        "end": "Present",
+        "roles": [
+          {
+            "title": "Assistant Professor and Head",
+            "unit": "Department of Civil Engineering",
+            "start": "January 2026",
+            "end": "Present",
+            "points": []
+          }
+        ]
+      },
+      {
+        "name": "Sylhet Agricultural University",
+        "place": "Sylhet",
+        "start": "September 2023",
+        "end": "December 2025",
+        "roles": [
+          {
+            "title": "Invited Academic Contributor and Resource Person",
+            "unit": "Faculty of Agricultural Engineering and Technology",
+            "start": "September 2023",
+            "end": "December 2025",
+            "points": [
+              "Lectures, seminars and expert sessions on groundwater management in water-scarce regions, Barind terracing and land development, irrigation technology and water-use efficiency, and irrigation and drainage engineering."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rajshahi University of Engineering & Technology (RUET)",
+        "place": "Rajshahi",
+        "start": "2008",
+        "end": "2021",
+        "roles": [
+          {
+            "title": "Postgraduate Research Fellow (PhD)",
+            "unit": "Department of Civil Engineering",
+            "start": "2012",
+            "end": "2021",
+            "points": [
+              "Developed and field-tested an onsite surface water treatment unit for managed aquifer recharge to restore the depleted aquifer of the Barind Tract."
+            ]
+          },
+          {
+            "title": "Postgraduate Research Fellow (MSc)",
+            "unit": "Department of Civil Engineering",
+            "start": "2008",
+            "end": "2010",
+            "points": [
+              "Developed a groundwater model for Joypurhat District."
+            ]
+          }
+        ]
+      }
+    ],
+    "bmda": {
+      "name": "Barind Multipurpose Development Authority (BMDA)",
+      "place": "Rajshahi",
+      "start": "July 1994",
+      "end": "December 2025",
+      "roles": [
+        {
+          "title": "Additional Chief Engineer",
+          "unit": "Planning Wing, Headquarters",
+          "start": "December 2025",
+          "end": "December 2025",
+          "points": [
+            "Planned, designed and formulated projects on groundwater development, surface water augmentation, rainwater harvesting and managed aquifer recharge.",
+            "Took part in policy formulation, strategic and master planning, and supervised study, research, monitoring and evaluation."
+          ]
+        },
+        {
+          "title": "Superintending Engineer",
+          "unit": "Planning Wing, Headquarters",
+          "start": "April 2024",
+          "end": "December 2025",
+          "points": [
+            "Monitored, evaluated and reported on ten ongoing development projects and prepared their evaluation and completion reports.",
+            "Supervised research including groundwater modelling by the Institute of Water Modelling (IWM), MAR design for water-stressed areas, and river water irrigation."
+          ],
+          "projects": [
+            "Expansion of Irrigation in Natore District through Best Uses of Surface Water and Conservation of Rain Water",
+            "Expansion of Irrigation in Greater Rangpur District through Best Uses of Surface Water and Conservation of Rain Water",
+            "Enhancement of Irrigation through Surface Water Augmentation in Greater Dinajpur & Joypurhat District",
+            "Rehabilitation of Irrigation Infrastructure Project",
+            "Enhancement of Command Area and Irrigation Efficiency through Extension of Subsurface Irrigation Channel and Piloting of Drip Irrigation System",
+            "Extension of Irrigation in Barind Area through Conservation of Water in Canal, 2nd Phase",
+            "Program on Agricultural and Rural Transformation for Nutrition, Entrepreneurship and Resilience (PARTNER)",
+            "Project for Capacity Building Acceleration Including Infrastructure Development of BMDA",
+            "Water Supply from Padma River and Extension of Irrigation in Barind Area by Double Lifting System",
+            "Minor Irrigation through Pond Re-excavation and Surface Water Augmentation"
+          ]
+        },
+        {
+          "title": "Superintending Engineer",
+          "unit": "Thakurgaon Circle (Thakurgaon, Panchagarh and Dinajpur)",
+          "start": "September 2021",
+          "end": "April 2024",
+          "points": [
+            "Administrative head of the circle: work plans, budgets, tenders and human resources.",
+            "Supervised surface water and groundwater augmentation for irrigation, and ran training programmes."
+          ]
+        },
+        {
+          "title": "Secretary",
+          "unit": "Administration",
+          "start": "August 2020",
+          "end": "September 2021",
+          "points": [
+            "Managed BMDA’s administration, including human resources management and development."
+          ]
+        },
+        {
+          "title": "Director",
+          "unit": "Research and Training Unit",
+          "start": "July 2016",
+          "end": "August 2020",
+          "points": [
+            "Ran research with universities and research institutes and supervised IWM modelling studies.",
+            "Built training on irrigation, solar systems, prepaid metering and water distribution for farmers, operators and BMDA officials.",
+            "Ran internships for students of BAUET, RUET, the University of Rajshahi and others."
+          ]
+        },
+        {
+          "title": "Project Director",
+          "unit": "Smart Card-based Prepaid Pump Usages and Energy Measuring System, Phase II",
+          "start": "July 2013",
+          "end": "June 2016",
+          "points": [
+            "Fitted prepaid pump-use and energy metering to 4,100 deep tube wells, so farmers pay for the water they actually draw and over-pumping falls."
+          ]
+        },
+        {
+          "title": "Project Director",
+          "unit": "Command Area Development and Training Project, Phase II",
+          "start": "December 2011",
+          "end": "June 2013",
+          "points": [
+            "Extended buried-pipe distribution to 2,500 deep tube well schemes, cutting conveyance losses and bringing more land under irrigation."
+          ]
+        },
+        {
+          "title": "Executive Engineer",
+          "start": "July 2003",
+          "end": "November 2011",
+          "points": [
+            "Supervised irrigation, groundwater development, surface water augmentation, drought management, rural drinking water and MAR structures.",
+            "Formulated development project proposals (DPP) and oversaw six headquarters projects."
+          ],
+          "projects": [
+            "Barind DTW Installation Project",
+            "Drinking Water Supply from Irrigation Deep Tubewell Project",
+            "Barind Rural Road Development Project, Phase III",
+            "Activating Inoperable DTW for Irrigation Project",
+            "Deep Tubewell Installation Project, Phase II",
+            "Barind DTW Electrification Project"
+          ]
+        },
+        {
+          "title": "Assistant Engineer",
+          "start": "July 1994",
+          "end": "June 2003",
+          "points": [
+            "Led field offices across BMDA’s area: deep tube well installation, electrification and solar irrigation.",
+            "Built feeder roads, rural drinking water points, buried-pipe networks, and re-excavated ponds and canals for rainwater conservation and recharge."
+          ],
+          "projects": [
+            "Barind Integrated Area Development Project, Phase II",
+            "Rural Drinking Water Supply (Pilot) Project",
+            "Barind Rural Road Development Project, Phase I",
+            "Barind Command Area Development and Training Project",
+            "Barind DTW Electrification Project"
+          ]
+        }
+      ]
+    },
+    "earlyCareer": {
+      "name": "NGO consultancy",
+      "start": "February 1993",
+      "end": "July 1994",
+      "roles": [
+        {
+          "title": "Assistant Designer",
+          "unit": "Kranti Associates Ltd., for Grameen Krishi Foundation (Grameen Bank)",
+          "start": "May 1994",
+          "end": "July 1994",
+          "points": [
+            "Surveyed schemes and designed buried-pipe water distribution systems."
+          ]
+        },
+        {
+          "title": "Supervisor, Land Market Survey",
+          "unit": "Polli Unnayon Andolon, for the Jamuna Multipurpose Bridge Authority",
+          "start": "October 1993",
+          "end": "November 1993",
+          "points": [
+            "Ran field studies in Tangail on land markets, crop diversification and soils."
+          ]
+        },
+        {
+          "title": "Research Assistant",
+          "unit": "Nutrition study, Northeast Regional Project (FAP-6), for the World Bank",
+          "start": "July 1993",
+          "end": "August 1993",
+          "points": [
+            "Data processing, analysis and report writing."
+          ]
+        },
+        {
+          "title": "Research Investigator",
+          "unit": "Water transport study, FAP-6, for the World Bank",
+          "start": "February 1993",
+          "end": "July 1993",
+          "points": [
+            "Interviewed boatmen and traders across the northeast region."
+          ]
+        }
+      ]
+    },
+    "modellingStudies": [
+      {
+        "title": "Groundwater Model Study for Deep Tube Well Installation Project in Barind Area",
+        "years": "2004–2006"
+      },
+      {
+        "title": "Groundwater Resource Study and Decision Support System Development of Thakurgaon, Panchagarh, Dinajpur and Joypurhat Districts",
+        "years": "2007–2009"
+      },
+      {
+        "title": "Determination of Hydro-geological Parameters for Different Regions of Bangladesh, Phase I",
+        "years": "2008–2011"
+      },
+      {
+        "title": "Groundwater Resources Study and Decision Support System for Rajshahi, Naogaon, Chapai Nawabganj, Pabna, Natore and the rest of Rajshahi Division (BIADP Phase III)",
+        "years": "2009–2012"
+      },
+      {
+        "title": "Strengthening BMDA’s Capacity on Water Resources Management",
+        "years": "2010–2011"
+      },
+      {
+        "title": "Groundwater Resources Study and Interactive Information System for Pabna, Sirajganj, Bogra, Gaibandha, Rangpur, Kurigram, Nilphamari and Lalmonirhat",
+        "years": "2011–2014"
+      },
+      {
+        "title": "Water Resources Management by Mathematical Modelling of the Panchagarh, Thakurgaon, Dinajpur & Joypurhat Integrated Agriculture Development Project Areas",
+        "years": "2013–2015"
+      }
+    ],
+    "courses": [
+      "Fluid Mechanics",
+      "Open Channel Flow",
+      "Hydrology",
+      "Engineering Materials",
+      "Research Methodology",
+      "Environmental Engineering I",
+      "Environmental Engineering III: Solid and Hazardous Waste Management",
+      "Project Planning and Management",
+      "Professional Practice, Engineering Ethics, and Communication"
+    ],
+    "supervision": [
+      {
+        "title": "Joint supervisor, MS thesis — Department of Geology, University of Dhaka",
+        "body": "Spatiotemporal Assessment of Groundwater Irrigation Sustainability in the High Barind and Ganges-Mahananda Floodplain of Northwestern Bangladesh, with Prof. Dr. Kazi Matin Uddin Ahmed. A journal paper is in preparation.",
+        "date": "2025"
+      },
+      {
+        "title": "Research advisor — Department of Civil Engineering, RUET",
+        "body": "With Prof. Dr. Md. Niamul Bari: an MSc on groundwater vulnerability (DRASTIC index) and 14 undergraduate studies on machine-learning groundwater forecasts, SWAT recharge modelling, recharge-well siting, pond-fed supplementary irrigation and rainwater harvesting."
+      }
+    ],
+    "training": [
+      {
+        "title": "Integrated Water Resource Management in Agriculture",
+        "provider": "National Agriculture Training Academy (NATA), Gazipur",
+        "date": "February 2025"
+      },
+      {
+        "title": "Using Groundwater Models to Make Water Management Decisions",
+        "provider": "International Organization for Migration (IOM), University of Dhaka",
+        "date": "November 2019"
+      },
+      {
+        "title": "Concept and Practice of Integrated Water Resources Management",
+        "provider": "CEGIS with Bangladesh Water Partnership",
+        "date": "April 2017"
+      },
+      {
+        "title": "Disaster Management",
+        "provider": "National Agriculture Training Academy (NATA), Gazipur",
+        "date": "September 2016"
+      },
+      {
+        "title": "Underground Taming of Floods for Irrigation (UTFI)",
+        "provider": "International Water Management Institute (IWMI), New Delhi",
+        "date": "June 2016",
+        "note": "Site visits in New Delhi and Rampur District, India"
+      },
+      {
+        "title": "Mathematical Modelling and Interactive Information System",
+        "provider": "Institute of Water Modelling (IWM), Dhaka",
+        "date": "September 2011"
+      },
+      {
+        "title": "Mathematical Modelling",
+        "provider": "Institute of Water Modelling (IWM), Dhaka",
+        "date": "December 2010"
+      },
+      {
+        "title": "Risk Management in Water Resources",
+        "provider": "IWFM, Bangladesh University of Engineering and Technology",
+        "date": "March 2010"
+      },
+      {
+        "title": "DSS and Mathematical Modelling for the DTW Installation Programme",
+        "provider": "Institute of Water Modelling (IWM), Dhaka",
+        "date": "June 2009"
+      },
+      {
+        "title": "Integrated Field Water Management",
+        "provider": "BRRI with the International Rice Research Institute (IRRI)",
+        "date": "August 2007"
+      },
+      {
+        "title": "Public Procurement Management",
+        "provider": "CPTU, IMED, Ministry of Planning",
+        "date": "December 2004"
+      },
+      {
+        "title": "Assembling and Service of Submersible Pumps",
+        "provider": "KSB Pumps Limited, Pune, India",
+        "date": "May 2004"
+      },
+      {
+        "title": "Arsenic Detection by Digital Arsenator",
+        "provider": "Wagtech International Ltd.",
+        "date": "March 2004"
+      },
+      {
+        "title": "ISO 9000:2000 Quality Management System",
+        "provider": "Engineering Staff College, Bangladesh",
+        "date": "July 2003"
+      },
+      {
+        "title": "Computer Applications, Internet and E-mail",
+        "provider": "Bangladesh Computer Council",
+        "date": "January 2003"
+      },
+      {
+        "title": "Deep Tube Well Installation and Operation",
+        "provider": "BMDA",
+        "date": "September 2002"
+      },
+      {
+        "title": "Irrigation Management Programme",
+        "provider": "Rural Development Academy (RDA), Bogra",
+        "date": "October 1996"
+      }
+    ],
+    "service": [
+      {
+        "role": "Member, Working Group",
+        "body": "Groundwater Situation Analysis and Action Plan for Sustainable Development in Bangladesh — Water Resources Planning Organization (WARPO), Ministry of Water Resources",
+        "date": "June–December 2025"
+      },
+      {
+        "role": "Member, Technical Committee",
+        "body": "Feasibility Study on Livelihood and Integrated Management of Land and Water Resources in Chalan Beel, towards restoring Chalan Beel",
+        "date": "October–December 2025"
+      },
+      {
+        "role": "Jury Member",
+        "body": "Water Hackathon: Tackling the Safe Water Crisis in the Barind Region — BRAC with the Global Center on Adaptation and IWMI, in partnership with Canada",
+        "date": "November 2025"
+      },
+      {
+        "role": "Member, Industrial Advisory Panel",
+        "body": "Department of Civil Engineering, RUET",
+        "date": "July 2024–December 2025"
+      },
+      {
+        "role": "Member, Industrial Advisory Panel",
+        "body": "Department of Civil Engineering, BAUET",
+        "date": "2025"
+      }
+    ],
+    "memberships": [
+      {
+        "title": "Fellow",
+        "body": "Institution of Engineers, Bangladesh (IEB)",
+        "id": "F/9563"
+      },
+      {
+        "title": "Member",
+        "body": "International Water Resources Association (IWRA)",
+        "id": "3268777"
+      }
+    ]
+  },
+  "publications": [
+    {
+      "id": "J1",
+      "kind": "journal",
+      "year": 2026,
+      "title": "Design and Field Validation of a Low-Cost IoT-Enabled Smart Boat for Real-Time Urban Water Quality Monitoring",
+      "authors": "Mukarram MMT, Kafy AA, Hossain MI, Altuwaijri HA",
+      "venue": "Water",
+      "details": "18(22):2903, MDPI",
+      "doi": "10.3390/w18222903",
+      "topics": [
+        "Water quality"
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "journal",
+      "year": 2026,
+      "title": "Research and technological innovations for sustainable groundwater development and management in the water-scarce Barind Tract, Northwestern Bangladesh",
+      "authors": "Hossain MI",
+      "venue": "Water Practice & Technology",
+      "details": "21(5):1980–1992, IWA Publishing",
+      "doi": "10.2166/wpt.2026.278",
+      "topics": [
+        "Groundwater",
+        "Water management",
+        "Irrigation"
+      ],
+      "featured": true,
+      "summary": "A single-author account of three decades of groundwater and irrigation innovation in the Barind Tract, from prepaid metering to recharge."
+    },
+    {
+      "id": "J3",
+      "kind": "journal",
+      "year": 2025,
+      "title": "Design and field performance of an integrated horizontal flow treatment managed aquifer recharge system for groundwater rehabilitation in Bangladesh",
+      "authors": "Hossain MI, Bari MN, Dirar MD, Kafy AA, Altuwaijri HA, Bahiru TK",
+      "venue": "Applied Water Science",
+      "details": "15(11):272, Springer Nature",
+      "doi": "10.1007/s13201-025-02665-1",
+      "topics": [
+        "Managed aquifer recharge",
+        "Water quality",
+        "Groundwater"
+      ],
+      "featured": true,
+      "summary": "The onsite treatment unit cut turbidity by 97% and suspended solids by 87%, recharged 154–168 litres a minute, and recovered 96% of its rate after backwashing.",
+      "citations": 2
+    },
+    {
+      "id": "J4",
+      "kind": "journal",
+      "year": 2025,
+      "title": "Engineering hydrological resilience: Quantitative assessment of managed aquifer recharge (MAR) potential utilizing advanced horizontal flow treatment in water stressed regions",
+      "authors": "Hossain MI, Bari MN, Dirar MD, Kafy AA, Altuwaijri HA, Bahiru TK",
+      "venue": "Applied Water Science",
+      "details": "16(1):7, Springer Nature",
+      "doi": "10.1007/s13201-025-02588-x",
+      "topics": [
+        "Managed aquifer recharge",
+        "Groundwater"
+      ],
+      "featured": true,
+      "summary": "Maps 3,315 feasible recharge sites in three upazilas that together could return about 27 million cubic metres a year to the aquifer.",
+      "citations": 4
+    },
+    {
+      "id": "J5",
+      "kind": "journal",
+      "year": 2022,
+      "title": "Trend analysis of groundwater level in Rajshahi, Bangladesh",
+      "authors": "Islam M, Bushra TN, Hossain MI",
+      "venue": "Journal of the Sylhet Agricultural University",
+      "details": "9(2):213–224",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "journal",
+      "year": 2022,
+      "title": "A geospatial approach in modelling the morphometric characteristics and course of Brahmaputra river using sinuosity index",
+      "authors": "Suresh A, Chanda A, Rahaman ZA, Kafy AA, Rahaman SN, Hossain MI, Rahman MT, Yadav G",
+      "venue": "Environmental and Sustainability Indicators",
+      "details": "15:100196, Elsevier",
+      "doi": "10.1016/j.indic.2022.100196",
+      "topics": [
+        "Remote sensing"
+      ],
+      "citations": 19
+    },
+    {
+      "id": "J7",
+      "kind": "journal",
+      "year": 2022,
+      "title": "Production of Activated Carbon From Rice Husk and Its Proximate Analysis",
+      "authors": "Bari MN, Muna FY, Rahnuma M, Hossain MI",
+      "venue": "Journal of Engineering Science",
+      "details": "13(1):105–112",
+      "doi": "10.3329/jes.v13i1.60568",
+      "topics": [
+        "Materials",
+        "Water quality"
+      ],
+      "citations": 12
+    },
+    {
+      "id": "J8",
+      "kind": "journal",
+      "year": 2022,
+      "title": "Application of double lifting method for river water irrigation in the water stressed Barind Tract of northwest Bangladesh",
+      "authors": "Hossain MI, Bari MN, Kafy AA, Rahaman ZA, Rahman MT",
+      "venue": "Groundwater for Sustainable Development",
+      "details": "18:100787, Elsevier",
+      "doi": "10.1016/j.gsd.2022.100787",
+      "topics": [
+        "Irrigation",
+        "Water management"
+      ],
+      "featured": true,
+      "summary": "Lifting Padma river water twice, up onto the Barind terraces, so farmers can irrigate without drawing down groundwater.",
+      "citations": 23
+    },
+    {
+      "id": "J9",
+      "kind": "journal",
+      "year": 2021,
+      "title": "Opportunities and challenges for implementing managed aquifer recharge models in drought-prone Barind tract, Bangladesh",
+      "authors": "Hossain MI, Bari MN, Miah SU",
+      "venue": "Applied Water Science",
+      "details": "11(12):181, Springer Nature",
+      "doi": "10.1007/s13201-021-01530-1",
+      "topics": [
+        "Managed aquifer recharge"
+      ],
+      "featured": true,
+      "summary": "Some 2,000 km of re-excavated canals and over 3,000 ponds could feed recharge; turbid runoff and a clay cap 15 m thick stand in the way.",
+      "citations": 48
+    },
+    {
+      "id": "J10",
+      "kind": "journal",
+      "year": 2021,
+      "title": "Development of stormwater pretreatment system for managed aquifer recharge in water-stressed Barind Tract",
+      "authors": "Bari N, Hossain MI, Miah SU",
+      "venue": "Arabian Journal of Geosciences",
+      "details": "14(20):2071, Springer Nature",
+      "doi": "10.1007/s12517-021-08398-0",
+      "topics": [
+        "Managed aquifer recharge",
+        "Water quality"
+      ],
+      "citations": 18
+    },
+    {
+      "id": "J11",
+      "kind": "journal",
+      "year": 2021,
+      "title": "Monitoring the effects of vegetation cover losses on land surface temperature dynamics using geospatial approach in Rajshahi City, Bangladesh",
+      "authors": "Kafy AA, Al Rakib A, Akter KS, Rahaman ZA, Faisal AA, Mallik S, Nasher NMR, Hossain MI, Ali MY",
+      "venue": "Environmental Challenges",
+      "details": "4:100187, Elsevier",
+      "doi": "10.1016/j.envc.2021.100187",
+      "topics": [
+        "Remote sensing"
+      ],
+      "citations": 89
+    },
+    {
+      "id": "J12",
+      "kind": "journal",
+      "year": 2021,
+      "title": "Application of modified managed aquifer recharge model for groundwater management in drought-prone water-stressed Barind Tract, Bangladesh",
+      "authors": "Hossain MI, Bari MN, Miah SU, Kafy AA, Nasher NMR",
+      "venue": "Environmental Challenges",
+      "details": "4:100173, Elsevier",
+      "doi": "10.1016/j.envc.2021.100173",
+      "topics": [
+        "Managed aquifer recharge",
+        "Groundwater"
+      ],
+      "citations": 42
+    },
+    {
+      "id": "J13",
+      "kind": "journal",
+      "year": 2020,
+      "title": "IWRM Approaches in Water Resources Management Activities of BMDA, Barind Tract of Bangladesh: A Blooming Effort",
+      "authors": "Hossain MI, Bari MN, Miah SU, Reza MS, Jahan CS, Hasan MR, Rahaman MF",
+      "venue": "Hydrology",
+      "details": "8(4):91–97",
+      "doi": "10.11648/j.hyd.20200804.15",
+      "topics": [
+        "Water management"
+      ]
+    },
+    {
+      "id": "J14",
+      "kind": "journal",
+      "year": 2020,
+      "title": "Environmental Challenges and the Measures Taken by the BMDA for Sustainable Agriculture and Environment in the Barind Tract, North-West of Bangladesh",
+      "authors": "Reza MS, Hossain MI, Hossain ME",
+      "venue": "International Journal of Agricultural Economics",
+      "details": "5(5):197–209",
+      "doi": "10.11648/j.ijae.20200505.17",
+      "topics": [
+        "Water management"
+      ]
+    },
+    {
+      "id": "J15",
+      "kind": "journal",
+      "year": 2020,
+      "title": "Groundwater Zoning for the North-West Region of Bangladesh",
+      "authors": "Hossain MI, Bari N, Matin I",
+      "venue": "Hydrology",
+      "details": "8(3):52–61",
+      "doi": "10.11648/j.hyd.20200803.13",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "J16",
+      "kind": "journal",
+      "year": 2019,
+      "title": "Performance of MAR model for stormwater management in Barind Tract, Bangladesh",
+      "authors": "Hossain MI, Bari MN, Miah SU, Jahan CS, Rahaman MF",
+      "venue": "Groundwater for Sustainable Development",
+      "details": "10:100285, Elsevier",
+      "doi": "10.1016/j.gsd.2019.100285",
+      "topics": [
+        "Managed aquifer recharge"
+      ],
+      "featured": true,
+      "summary": "Clay clogging cut recharge wells from up to 48 to 2 litres a minute; a replaceable sand layer kept them working and the water drinkable.",
+      "citations": 22
+    },
+    {
+      "id": "J17",
+      "kind": "journal",
+      "year": 2019,
+      "title": "Application of Modified MAR Model in Barnai River Basin, NW Bangladesh: A Performance Study",
+      "authors": "Hossain MI, Bari N, Miah SU, Rahaman MF, Jahan CS",
+      "venue": "Hydrology",
+      "details": "7(2):24–31",
+      "doi": "10.11648/j.hyd.20190702.11",
+      "topics": [
+        "Managed aquifer recharge"
+      ],
+      "citations": 11
+    },
+    {
+      "id": "J18",
+      "kind": "journal",
+      "year": 2019,
+      "title": "MAR Technique to Reverse the Declining Trend of Groundwater Level in Barind Area, NW, Bangladesh",
+      "authors": "Hossain MI, Bari N, Miah SU, Jahan CS, Rahaman MF",
+      "venue": "Journal of Water Resource and Protection",
+      "details": "11(6):748–757",
+      "doi": "10.4236/jwarp.2019.116045",
+      "topics": [
+        "Managed aquifer recharge",
+        "Groundwater"
+      ],
+      "citations": 14
+    },
+    {
+      "id": "J19",
+      "kind": "journal",
+      "year": 2015,
+      "title": "Groundwater Resources Assessment for Joypurhat District Using Mathematical Modelling Technique",
+      "authors": "Hossain MI, Islam MT, Matin I",
+      "venue": "American Journal of Engineering Research",
+      "details": "4(6):137–143",
+      "doi": "10.13140/RG.2.2.30692.64646",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "J20",
+      "kind": "journal",
+      "year": 2015,
+      "title": "Investigation of Ground water Potential using Mathematical Model: A Case Study in Part of Northwest Region of Bangladesh",
+      "authors": "Islam MT, Islam MM, Hossain MI",
+      "venue": "American Journal of Engineering Research",
+      "details": "4(5):74–80",
+      "doi": "10.6084/m9.figshare.1448708.v1",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "J21",
+      "kind": "journal",
+      "year": 2008,
+      "title": "Irrigation methods suitable for growing diversified crops in Mymensing district",
+      "authors": "Hossain MI, Rahman MA, Afroja K",
+      "venue": "International Journal of Bio Research",
+      "details": "5(2):36–41",
+      "topics": [
+        "Irrigation"
+      ]
+    },
+    {
+      "id": "J22",
+      "kind": "journal",
+      "year": 2008,
+      "title": "Ground water assessment in Niamatpur Upazila under Naogaon district",
+      "authors": "Rahman MA, Hossain MI",
+      "venue": "Bangladesh Journal of Progressive Science and Technology",
+      "details": "6(1):53–56",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "B1",
+      "kind": "chapter",
+      "year": 2023,
+      "title": "The Unique Approaches to Water Management for Transforming Bangladesh’s Drought-Prone Northwest Region into a Lush and Granary Landscape",
+      "authors": "Hossain MI, Bari MN",
+      "venue": "Arid Environment – Perspectives, Challenges and Management",
+      "details": "IntechOpen",
+      "doi": "10.5772/intechopen.105840",
+      "topics": [
+        "Water management",
+        "Irrigation"
+      ],
+      "featured": true,
+      "summary": "How the Barind went from a single rain-fed crop to a rice bowl, and what that cost the aquifer.",
+      "citations": 12
+    },
+    {
+      "id": "B2",
+      "kind": "chapter",
+      "year": 2020,
+      "title": "MAR model: a blessing adaptation for hard-to-reach livelihood in thirsty Barind Tract, Bangladesh",
+      "authors": "Jahan CS, Rahaman MF, Mazumder QH, Hossain MI",
+      "venue": "Global Groundwater: Source, Scarcity, Sustainability, Security, and Solutions",
+      "details": "Chapter 45, pp. 609–625, Elsevier",
+      "doi": "10.1016/B978-0-12-818172-0.00045-1",
+      "topics": [
+        "Managed aquifer recharge"
+      ],
+      "citations": 13
+    },
+    {
+      "id": "C1",
+      "kind": "conference",
+      "year": 2027,
+      "title": "Sustainable groundwater management in the Barind Tract: Machine-learning forecasts validated independently",
+      "authors": "Dirar MD, Islam MR, Hossain MI, Uddin MS, Kaykobad M",
+      "venue": "11th International Conference on Water and Flood Management (ICWFM-2027)",
+      "details": "IWFM, BUET, Dhaka",
+      "status": "accepted",
+      "topics": [
+        "Machine learning",
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "conference",
+      "year": 2026,
+      "title": "Implementation of Machine Learning in Data Analysis Across Different Domains of Transportation Engineering: A Review",
+      "authors": "Rahman SA, Chowdhury MSS, Khatun MS, Hossain MI, Bayezid M",
+      "venue": "6th Annual Paper Meet of the Civil Engineering Division, IEB (APMCE 2026)",
+      "details": "IEB Headquarters, Dhaka, 18–19 June 2026",
+      "topics": [
+        "Machine learning"
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "conference",
+      "year": 2026,
+      "title": "Performance Evaluation of Surface Water Treatment Processes at RWASA, Rajshahi City: Implications for Operational Efficiency",
+      "authors": "Tabassum S, Hossain MI, Fardeen SM, Mondol ML, Boishakhi MJ, Hriday MFI",
+      "venue": "International Conference on Emerging Frontiers in Advanced Sciences and Technologies (EFAST)",
+      "details": "PUST, Pabna, 27–28 June 2026",
+      "topics": [
+        "Water quality"
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "conference",
+      "year": 2025,
+      "title": "Vulnerability Assessment of Potential Groundwater Contamination Using DRASTIC Index Method in the North-Western Region of Barind Area",
+      "authors": "Bari MN, Hasan F, Hossain MI, Biswas M, Uddin MS",
+      "venue": "International Conference on Civil Engineering Research & Innovations (ICCEI)",
+      "details": "RUET, Rajshahi, 12–14 December 2025",
+      "topics": [
+        "Groundwater",
+        "Water quality"
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "conference",
+      "year": 2025,
+      "title": "Groundwater Level Prediction in Godagari and Tanore Using Statistical and Machine Learning Models: A Comparative Study",
+      "authors": "Bari MN, Uddin MR, Hossain MI",
+      "venue": "International Conference on Civil Engineering Research & Innovations (ICCEI)",
+      "details": "RUET, Rajshahi, 12–14 December 2025",
+      "topics": [
+        "Machine learning",
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "conference",
+      "year": 2024,
+      "title": "Characterization of surface water for managed aquifer recharge in the water-stressed Barind Tract of Bangladesh",
+      "authors": "Hossain MI, Bari MN",
+      "venue": "7th International Conference on Civil Engineering for Sustainable Development (ICCESD 2024)",
+      "details": "KUET, Khulna, 7–9 February 2024",
+      "topics": [
+        "Managed aquifer recharge",
+        "Water quality"
+      ]
+    },
+    {
+      "id": "C7",
+      "kind": "conference",
+      "year": 2024,
+      "title": "An assessment of the possible quantities of MAR installations in the water-scarce Barind region of northwest Bangladesh",
+      "authors": "Hossain MI, Bari MN",
+      "venue": "7th International Conference on Civil Engineering for Sustainable Development (ICCESD 2024)",
+      "details": "KUET, Khulna, 7–9 February 2024",
+      "topics": [
+        "Managed aquifer recharge"
+      ]
+    },
+    {
+      "id": "C8",
+      "kind": "conference",
+      "year": 2024,
+      "title": "Prospect of supplementary irrigation with ponds water in water stressed Barind Tract",
+      "authors": "Bari MN, Hossain MI, Hasan MM",
+      "venue": "7th International Conference on Civil Engineering for Sustainable Development (ICCESD 2024)",
+      "details": "KUET, Khulna, 7–9 February 2024",
+      "topics": [
+        "Irrigation"
+      ]
+    },
+    {
+      "id": "C9",
+      "kind": "conference",
+      "year": 2022,
+      "title": "Production of activated carbon from rice husk and its proximate analysis",
+      "authors": "Bari MN, Muna FY, Rahnuma M, Hossain MI",
+      "venue": "6th International Conference on Civil Engineering for Sustainable Development (ICCESD 2022)",
+      "details": "KUET, Khulna, 10–12 February 2022",
+      "topics": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "C10",
+      "kind": "conference",
+      "year": 2021,
+      "title": "Prospects of MAR application at the water stressed Barind area, North West of Bangladesh",
+      "authors": "Hossain MI, Bari MN, Miah SU",
+      "venue": "6th International Conference on Engineering Research, Innovation and Education (ICERIE 2021)",
+      "details": "SUST, Sylhet",
+      "topics": [
+        "Managed aquifer recharge"
+      ]
+    },
+    {
+      "id": "C11",
+      "kind": "conference",
+      "year": 2021,
+      "title": "Turning Barren Land into Productive One: An Adaptive Approaches with Water Resources Management in Barind",
+      "authors": "Hossain MI, Chowdhury MAH",
+      "venue": "7th Gobeshona International Conference",
+      "details": "Online, 18–24 January 2021",
+      "topics": [
+        "Water management"
+      ]
+    },
+    {
+      "id": "C12",
+      "kind": "conference",
+      "year": 2020,
+      "title": "Opportunities and Challenges of Managed Aquifer Recharge (MAR) at Drought Prone water stressed Barind area, Bangladesh",
+      "authors": "Hossain MI, Bari MN, Miah SU",
+      "venue": "5th International Conference on Civil Engineering for Sustainable Development (ICCESD 2020)",
+      "details": "KUET, Khulna, 7–9 February 2020",
+      "topics": [
+        "Managed aquifer recharge"
+      ]
+    },
+    {
+      "id": "C13",
+      "kind": "conference",
+      "year": 2020,
+      "title": "Production of Activated Carbon from Rice Husk and its Characterization",
+      "authors": "Bari MN, Anika S, Hossain MI, Khatun F",
+      "venue": "5th International Conference on Civil Engineering for Sustainable Development (ICCESD 2020)",
+      "details": "KUET, Khulna, 7–9 February 2020",
+      "topics": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "C14",
+      "kind": "conference",
+      "year": 2019,
+      "title": "Environmental Governance and Sustainable Development of Barind Tract Area in Rajshahi District",
+      "authors": "Reza MS, Hossain MI, Hossain E",
+      "venue": "1st International Conference on Prospects and Challenges of Sustainable Development in Developing Countries",
+      "details": "University of Rajshahi, 19–20 July 2019",
+      "topics": [
+        "Water management"
+      ]
+    },
+    {
+      "id": "C15",
+      "kind": "conference",
+      "year": 2019,
+      "title": "Operational Constraints in Conventional Managed Aquifer Recharge in Barind Area at North-Western Region of Bangladesh",
+      "authors": "Hossain MI, Bari N, Miah SU",
+      "venue": "2nd International Conference on Planning, Architecture and Civil Engineering (ICPACE 2019)",
+      "details": "RUET, Rajshahi, 7–9 February 2019",
+      "topics": [
+        "Managed aquifer recharge"
+      ],
+      "citations": 19
+    },
+    {
+      "id": "C16",
+      "kind": "conference",
+      "year": 2019,
+      "title": "Irrigation Management System of BMDA: an Innovative Approach",
+      "authors": "Rashid MA, Hossain MI",
+      "venue": "2nd International Conference on Planning, Architecture and Civil Engineering (ICPACE 2019)",
+      "details": "RUET, Rajshahi, 7–9 February 2019",
+      "topics": [
+        "Irrigation"
+      ],
+      "citations": 12
+    },
+    {
+      "id": "C17",
+      "kind": "conference",
+      "year": 2018,
+      "title": "Integrated Water Resource Management and Climate Change Adaptation at Barind area, Rajshahi",
+      "authors": "Hossain MI, Rashid MA",
+      "venue": "Conference on Water Resource and Environmental Sustainability",
+      "details": "BAUET, Qadirabad Cantonment, Natore",
+      "topics": [
+        "Water management"
+      ]
+    },
+    {
+      "id": "C18",
+      "kind": "conference",
+      "year": 2012,
+      "title": "Assessment of Groundwater Potential and its availability for Joypurhat",
+      "authors": "Hossain MI, Islam MT, Matin I",
+      "venue": "1st International Conference on Advances in Civil Engineering (ICACE 2012)",
+      "details": "CUET, Chittagong, 12–14 December 2012",
+      "topics": [
+        "Groundwater"
+      ]
+    },
+    {
+      "id": "C19",
+      "kind": "conference",
+      "year": 2009,
+      "title": "AWD Technology at Barind Multipurpose Development Authority",
+      "authors": "Hossain MI, Rahman MS",
+      "venue": "National Workshop on AWD Technology for Rice Production in Bangladesh",
+      "details": "BRRI, Gazipur, 15 July 2009",
+      "topics": [
+        "Irrigation"
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "report",
+      "year": 2026,
+      "title": "Sustainable Groundwater Management through Cropping Pattern Changes: A Suitable Model for the High Barind Region, 2024–25 & 2025–26 Two Fiscal Year Assessment",
+      "authors": "Kasem MA, Hossain MI, Hossain ASMD, Khan MSI",
+      "venue": "Technical report",
+      "topics": [
+        "Groundwater",
+        "Irrigation"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "report",
+      "year": 2025,
+      "title": "Sustainable Groundwater Irrigation through Cropping Pattern Change: A Suitable Model for the High Barind Region",
+      "authors": "Kasem MA, Hossain MI, Hossain ASMD, Khan MSI",
+      "venue": "Technical report",
+      "details": "ResearchGate, February 2026",
+      "doi": "10.13140/RG.2.2.25744.06404",
+      "topics": [
+        "Groundwater",
+        "Irrigation"
+      ]
+    },
+    {
+      "id": "P1",
+      "kind": "poster",
+      "year": 2026,
+      "title": "Spatiotemporal Assessment of Groundwater Irrigation Sustainability in the High Barind and Ganges-Mahananda Floodplain, Northwestern Bangladesh",
+      "authors": "Hossain S, Shamsudduha M, Hossain MI, Rony MI, Hossain MS, Ahmed KMU",
+      "venue": "Research Fair, Faculty of Earth and Environmental Sciences, University of Dhaka",
+      "details": "25 January 2026",
+      "topics": [
+        "Groundwater",
+        "Irrigation"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "barind",
+      "title": "In the Barind",
+      "lede": "Thirty-one years of field offices, canals, ponds and deep tube wells across the red soils of the northwest.",
+      "photos": [
+        {
+          "src": "/photos/in-the-paddy.jpg",
+          "width": 1600,
+          "height": 720,
+          "alt": "Dr Hossain in a pink checked shirt and a cap, standing alone in a green rice field that runs to the horizon",
+          "caption": "Among the rice fields"
+        },
+        {
+          "src": "/photos/canal-bridge.jpg",
+          "width": 1600,
+          "height": 720,
+          "alt": "Dr Hossain and a colleague reading papers on a concrete bridge over an irrigation channel, trees behind",
+          "caption": "Going through papers on a canal bridge during a site visit",
+          "place": "Barind Tract"
+        },
+        {
+          "src": "/photos/barind-field-visit.jpg",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Six officials standing beside a lotus-covered pond on a field visit",
+          "caption": "Inspecting a re-excavated pond that now stores water for irrigation and recharge",
+          "place": "Barind Tract"
+        },
+        {
+          "src": "/photos/pond-users-meeting.jpg",
+          "width": 1600,
+          "height": 720,
+          "alt": "Officials seated at a long table under a Bangla banner from BMDA Dinajpur",
+          "caption": "A meeting with the people who use a re-excavated pond, held under BMDA’s surface water irrigation project for greater Dinajpur and Joypurhat",
+          "place": "Dinajpur"
+        },
+        {
+          "src": "/photos/dtw-pump-house.jpg",
+          "width": 1280,
+          "height": 590,
+          "alt": "Officials and visitors standing beside the concrete outlet of a deep tube well pump house",
+          "caption": "Visitors at a deep tube well pump house",
+          "place": "Barind Tract"
+        },
+        {
+          "src": "/photos/barind-leadership-workshop.jpg",
+          "width": 1280,
+          "height": 724,
+          "alt": "A large group outside a guest house holding a banner for the Leadership Workshop on Transforming Barind Agriculture",
+          "caption": "Leadership Workshop on Transforming Barind Agriculture, organised with the 2030 Water Resources Group, BMDA and the Rural Development Academy",
+          "place": "Bogra, 2017"
+        },
+        {
+          "src": "/photos/bmda-video-workshop.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "A full hall facing a stage and a screen showing a speaker joining by video, under a BMDA project banner",
+          "caption": "A BMDA project workshop, with a speaker joining by video"
+        },
+        {
+          "src": "/photos/bmda-farewell.jpg",
+          "width": 1280,
+          "height": 597,
+          "alt": "Dr Hossain receiving a crest on a flower-decked stage under a farewell banner",
+          "caption": "Farewell from BMDA after 31 years",
+          "place": "Rajshahi"
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "title": "India and China",
+      "lede": "In June 2016 the International Water Management Institute trained him in Underground Taming of Floods for Irrigation (UTFI) in India, and the pilot sites in Rampur District made the local paper. Study tours took him to China.",
+      "photos": [
+        {
+          "src": "/photos/pavelic-iwmi.jpg",
+          "width": 1800,
+          "height": 1349,
+          "alt": "Three men standing in a hotel lobby; Dr Hossain in the middle in a patterned shirt, Dr Paul Pavelic on the right in a red shirt",
+          "caption": "With Dr Paul Pavelic of IWMI (right), who led the institute’s UTFI research",
+          "place": "India, 2016"
+        },
+        {
+          "src": "/photos/rampur-field.jpg",
+          "width": 820,
+          "height": 547,
+          "alt": "Eight people standing in a grassy field next to a red jeep",
+          "caption": "The training cohort at a field site",
+          "place": "Rampur District, India, 2016"
+        },
+        {
+          "src": "/photos/iwmi-team-india.jpg",
+          "width": 756,
+          "height": 504,
+          "alt": "Four men in a lobby in front of a decorative wall",
+          "caption": "With the IWMI team",
+          "place": "India, 2016"
+        },
+        {
+          "src": "/photos/hindustan-clipping.jpg",
+          "width": 1000,
+          "height": 522,
+          "alt": "A Hindi newspaper clipping from Hindustan dated 9 June 2016 with a photo of the visiting team",
+          "caption": "Hindustan (Moradabad edition) covers the team’s visit to a pond being excavated under MGNREGA",
+          "place": "9 June 2016"
+        },
+        {
+          "src": "/photos/mutianyu-group.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "Five people giving thumbs up on the Great Wall with green mountains behind",
+          "caption": "The delegation on the Great Wall",
+          "place": "Mutianyu, Beijing"
+        },
+        {
+          "src": "/photos/china-station.jpg",
+          "width": 1600,
+          "height": 1062,
+          "alt": "Five travellers standing together in a busy railway station hall with Chinese signs",
+          "caption": "The delegation at a railway station",
+          "place": "China"
+        }
+      ]
+    },
+    {
+      "id": "workshops",
+      "title": "Workshops and conferences",
+      "lede": "Working sessions, trainings and conferences on the Barind, groundwater modelling and climate-resilient water management.",
+      "photos": [
+        {
+          "src": "/photos/barind-flipchart.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "Dr Hossain speaking into a microphone beside a flip chart headed Barind, colleagues seated at a round table",
+          "caption": "Leading the session on the Barind",
+          "place": "IWMI RENEW workshop, Dhaka"
+        },
+        {
+          "src": "/photos/renew-session.jpg",
+          "width": 1800,
+          "height": 1350,
+          "alt": "Dr Hossain taking notes at a round table during a workshop session",
+          "caption": "Working session on the Barind",
+          "place": "Dhaka"
+        },
+        {
+          "src": "/photos/iwmi-renew.jpg",
+          "width": 1153,
+          "height": 474,
+          "alt": "Large group photo at an IWMI RENEW workshop",
+          "caption": "IWMI RENEW workshop on nature-based water solutions for food systems",
+          "place": "Dhaka"
+        },
+        {
+          "src": "/photos/cifar-talk.jpg",
+          "width": 1800,
+          "height": 675,
+          "alt": "Dr Hossain speaking at a podium beside a panel, under a banner reading AI for Climate-Resilient Water Management in Bangladesh",
+          "caption": "Speaking at the CIFAR, University of Toronto and UCL workshop on AI for climate-resilient water management",
+          "place": "University of Dhaka, November 2026"
+        },
+        {
+          "src": "/photos/cifar-workshop.jpg",
+          "width": 1800,
+          "height": 1355,
+          "alt": "Workshop participants standing in a row behind a long table",
+          "caption": "Workshop speakers and organisers",
+          "place": "University of Dhaka, November 2026"
+        },
+        {
+          "src": "/photos/workshop-conversation.jpg",
+          "width": 800,
+          "height": 388,
+          "alt": "Dr Hossain in a cap and striped shirt talking with a foreign researcher in a suit, a workshop hall behind them",
+          "caption": "Between sessions at a workshop"
+        },
+        {
+          "src": "/photos/heat-inception-workshop.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Dr Hossain with two colleagues in front of a banner for an inception workshop on machine-learning approaches to sustainable irrigation",
+          "caption": "Inception workshop of a HEAT sub-project on machine learning for sustainable irrigation"
+        },
+        {
+          "src": "/photos/water-hackathon.jpg",
+          "width": 800,
+          "height": 497,
+          "alt": "Jury members and a team holding a large Water Hackathon prize cheque in front of a BRAC, Canada and IWMI backdrop",
+          "caption": "The final of the Water Hackathon on the safe water crisis in the Barind, where he sat on the jury",
+          "place": "BRAC, GCA and IWMI, November 2025"
+        },
+        {
+          "src": "/photos/hackathon-group.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "A large group of participants, jury and organisers posing on a stage after the Water Hackathon",
+          "caption": "Participants and jury after the Water Hackathon",
+          "place": "November 2025"
+        },
+        {
+          "src": "/photos/iom-model-training.jpg",
+          "width": 1280,
+          "height": 622,
+          "alt": "Dr Hossain in a cap receiving a certificate in front of a Groundwater Model User Training banner from IOM",
+          "caption": "Receiving his certificate at the IOM groundwater model user training",
+          "place": "University of Dhaka, November 2019"
+        },
+        {
+          "src": "/photos/nata-iwrm-closing.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "A speaker at a lectern beside a slide reading Closing Ceremony, Integrated Water Resources Management in Agriculture",
+          "caption": "Closing ceremony of the course on Integrated Water Resources Management in Agriculture",
+          "place": "NATA, Gazipur, 20 February 2025"
+        },
+        {
+          "src": "/photos/iccei-2025.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "Four people exchanging a certificate beside a lectern decked with pink flowers and an ICCEI 2025 banner",
+          "caption": "Certificates at ICCEI 2025",
+          "place": "RUET, Rajshahi"
+        },
+        {
+          "src": "/photos/workshop-colleagues.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Dr Hossain standing with two women colleagues in a seminar room",
+          "caption": "With colleagues at a workshop"
+        }
+      ]
+    },
+    {
+      "id": "teaching",
+      "title": "Teaching and universities",
+      "lede": "Since January 2026 he has headed the Department of Civil Engineering at Prime University in Dhaka. Before that he lectured at Sylhet Agricultural University and sat on advisory panels at RUET and BAUET.",
+      "photos": [
+        {
+          "src": "/photos/prime-ai-seminar.jpg",
+          "width": 1204,
+          "height": 1600,
+          "alt": "Dr Hossain at a lectern in front of a screen reading Seminar on Implications of Artificial Intelligence in Civil Engineering",
+          "caption": "Chairing the department’s seminar on artificial intelligence in civil engineering",
+          "place": "Prime University, 2 October 2026"
+        },
+        {
+          "src": "/photos/prime-teachers-reception.jpg",
+          "width": 1600,
+          "height": 1204,
+          "alt": "Students with lanyards presenting Dr Hossain with a flower; the screen behind reads Teacher’s Reception, Fall 2026, Department of Civil Engineering",
+          "caption": "The department’s Teacher’s Reception, Fall 2026",
+          "place": "Prime University"
+        },
+        {
+          "src": "/photos/prime-students.jpg",
+          "width": 1536,
+          "height": 1024,
+          "alt": "Students in uniform and faculty members exchanging a Prime University folder in an office",
+          "caption": "With students and colleagues",
+          "place": "Prime University"
+        },
+        {
+          "src": "/photos/prime-posters.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Faculty members looking at research posters along a university corridor beside a Hall of Fame board",
+          "caption": "Looking at student posters",
+          "place": "Prime University"
+        },
+        {
+          "src": "/photos/welcome-flowers.jpg",
+          "width": 1600,
+          "height": 912,
+          "alt": "Colleagues and students presenting Dr Hossain with flowers, a crest on the table in front of them",
+          "caption": "Welcomed with flowers and a crest"
+        },
+        {
+          "src": "/photos/ceremony-speech.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Dr Hossain speaking into a microphone at a lectern, guests seated behind a table of flowers",
+          "caption": "Speaking at a university ceremony"
+        },
+        {
+          "src": "/photos/seminar-front-row.jpg",
+          "width": 1600,
+          "height": 901,
+          "alt": "A full seminar hall, faculty members seated in the front row",
+          "caption": "In the front row of a seminar"
+        },
+        {
+          "src": "/photos/sau-freshers-2026.jpg",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Guests seated below a screen announcing the faculty freshers’ reception 2026 in Bangla",
+          "caption": "Special guest at the freshers’ reception of the Faculty of Agricultural Engineering and Technology",
+          "place": "Sylhet Agricultural University, 26 July 2026"
+        },
+        {
+          "src": "/photos/sau-students.jpg",
+          "width": 1800,
+          "height": 1200,
+          "alt": "A large group of students and faculty on the steps of a university building",
+          "caption": "With students of the Faculty of Agricultural Engineering",
+          "place": "Sylhet Agricultural University"
+        },
+        {
+          "src": "/photos/cee-colleagues.jpg",
+          "width": 1800,
+          "height": 1355,
+          "alt": "Twelve faculty members in front of a brick wall reading Civil and Environmental Engineering",
+          "caption": "With colleagues of a Civil and Environmental Engineering department",
+          "place": "Bangladesh"
+        },
+        {
+          "src": "/photos/bauet-advisory-panel.jpg",
+          "width": 1280,
+          "height": 960,
+          "alt": "Faculty members in blazers standing in a meeting room under a banner for the 4th Industrial Advisory Panel Meeting",
+          "caption": "4th Industrial Advisory Panel meeting, Department of Civil Engineering, BAUET",
+          "place": "Natore, 18 December 2025"
+        }
+      ]
+    }
+  ]
+}

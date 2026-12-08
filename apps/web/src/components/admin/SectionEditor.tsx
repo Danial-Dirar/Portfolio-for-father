@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
 import type { SiteContent } from '@iqh/content';
-import { saveContent } from '@/app/admin/actions';
-import type { ContentIssue } from '@/lib/admin';
+import type { ContentIssue } from '@iqh/content';
+import { useAdmin } from './AdminProvider';
 import { EditorCtx, Fields, describePath, getIn, pathId, pathKey, setIn, type Path } from './fields';
 import { sectionBySlug } from './sections';
 import { button, primaryButton } from './ui';
 
-type Status = { tone: 'ok' | 'error' | 'info'; text: string; undo?: () => void; link?: boolean };
+type Status = { tone: 'ok' | 'error' | 'info'; text: string; undo?: () => void; link?: boolean; reload?: boolean };
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
 
@@ -24,11 +24,11 @@ function reveal(path: Path) {
   (target instanceof HTMLDetailsElement ? target.querySelector('summary') : target)?.focus({ preventScroll: true });
 }
 
-export function SectionEditor({ slug, initial, version: startVersion }: { slug: string; initial: Partial<SiteContent>; version: number }) {
+export function SectionEditor({ slug, initial }: { slug: string; initial: Partial<SiteContent> }) {
   const def = sectionBySlug(slug)!;
+  const { save: saveToGitHub, reload } = useAdmin();
   const [value, setValue] = useState(initial);
   const [saved, setSaved] = useState(initial);
-  const [version, setVersion] = useState(startVersion);
   const [issues, setIssues] = useState<ContentIssue[]>([]);
   const [status, setStatus] = useState<Status | null>(null);
   const [pending, startTransition] = useTransition();
@@ -56,16 +56,15 @@ export function SectionEditor({ slug, initial, version: startVersion }: { slug: 
   const save = () => {
     if (pending) return;
     startTransition(async () => {
-      const result = await saveContent(version, value);
+      const result = await saveToGitHub(value, { message: `Edit ${def.title} in the site editor` });
       if (result.ok) {
         setSaved(value);
-        setVersion(result.version);
         setIssues([]);
-        setStatus({ tone: 'ok', text: `Saved at ${time(result.updatedAt)}. The site shows it now.`, link: true });
+        setStatus({ tone: 'ok', text: `Saved at ${time(result.savedAt)}. The site shows it in about a minute.`, link: true });
         return;
       }
       setIssues(result.issues ?? []);
-      setStatus({ tone: 'error', text: result.message });
+      setStatus({ tone: 'error', text: result.message, reload: result.reason === 'conflict' });
       if (result.issues?.length) requestAnimationFrame(() => summaryRef.current?.focus());
     });
   };
@@ -132,6 +131,20 @@ export function SectionEditor({ slug, initial, version: startVersion }: { slug: 
                       <Link href="/" target="_blank" className="font-medium underline underline-offset-[3px]">
                         Open the site<span className="sr-only"> (opens in a new tab)</span>
                       </Link>
+                    </>
+                  )}
+                  {status.reload && (
+                    <>
+                      {' '}
+                      <button
+                        type="button"
+                        className="font-medium underline underline-offset-[3px]"
+                        onClick={() => {
+                          if (!dirty || window.confirm('Reloading throws away the changes on this page. Copy anything you want to keep first. Reload now?')) void reload();
+                        }}
+                      >
+                        Reload
+                      </button>
                     </>
                   )}
                   {status.undo && (

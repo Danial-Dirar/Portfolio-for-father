@@ -2,9 +2,8 @@ import { buildCv, type Cv } from '@/lib/cv';
 import type { Career, PagePhoto, PagePhotoSlot, PhotoStory, Publication, SiteContent } from '@iqh/content';
 
 /*
-  What each part of the site reads, cut from the whole content document.
-  Shared by data.ts (API first, cached) and data-static.ts (the GitHub Pages
-  build), so both hand the pages the same shapes.
+  What each part of the site reads, cut from the whole content document
+  (used by data.ts).
 */
 
 export const profileView = (c: SiteContent) => ({

@@ -1,9 +1,7 @@
 # Builds the site as plain files and publishes it to GitHub Pages
-# (https://iquebal-hossain.github.io) on every push to main.
-#
-# GitHub Pages runs no server, so this build leaves out the admin panel and
-# reads the content from packages/content. The full site with the admin needs
-# a server; see README.md.
+# (https://iquebal-hossain.github.io) on every push to main, including each
+# save in the admin, which commits packages/content/src/content.json.
+# The build checks the content; if it fails, the live site stays as it was.
 name: Deploy to GitHub Pages
 
 on:
@@ -36,16 +34,12 @@ jobs:
       - name: Install the web app and its packages
         run: pnpm install --frozen-lockfile --filter web...
 
-      - name: Leave out the parts that need a server
-        run: rm -rf apps/web/src/app/admin apps/web/src/components/admin apps/web/src/lib/admin.ts apps/web/src/proxy.ts
-
       - name: Build the content package
         run: pnpm --filter @iqh/content build
 
       - name: Build the site as static files
         run: pnpm --filter web build
         env:
-          STATIC_EXPORT: '1'
           SITE_URL: https://iquebal-hossain.github.io
 
       - uses: actions/upload-pages-artifact@v4
