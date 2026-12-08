@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
-import type { Organisation, Photo } from '@iqh/content';
+import type { Organisation, PagePhoto } from '@iqh/content';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import { getCareer, getGallery, getProfile, getPublications } from '@/lib/data';
 import { NavBar } from '@/components/NavBar';
 import { ResearchTabs } from '@/components/ResearchTabs';
@@ -33,11 +34,11 @@ function Heading({ title, children }: { title: string; children?: ReactNode }) {
   );
 }
 
-function Shot({ photo, className, sizes, focus }: { photo: Photo; className?: string; sizes: string; focus?: string }) {
+function Shot({ photo, className, sizes }: { photo: PagePhoto; className?: string; sizes: string }) {
   return (
     <figure className={className}>
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#e8eeeb]">
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: focus }} />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: photo.focus }} />
       </div>
       <figcaption className="mt-2.5 text-[0.92rem] leading-snug text-[#556270]">
         {photo.caption}
@@ -81,35 +82,37 @@ function TimelineEntry({ org, highlight }: { org: Organisation; highlight?: bool
 }
 
 export default async function Home() {
-  const [{ profile, ledger, rechargeSteps, citationsByYear }, pubs, career, gallery] = await Promise.all([
+  const [{ profile, ledger, rechargeSteps, citationsByYear, portraits }, pubs, career, gallery] = await Promise.all([
     getProfile(),
     getPublications(),
     getCareer(),
     getGallery(),
   ]);
 
-  const photos = new Map(gallery.stories.flatMap((s) => s.photos).map((p) => [p.src.slice(8, -4), p]));
-  const photo = (id: string) => photos.get(id)!;
+  const pp = gallery.pagePhotos;
   const featured = pubs.items.filter((p) => p.featured);
   const refs = Object.fromEntries(pubs.items.map((p) => [p.id, { title: p.title, doi: p.doi, venue: p.venue, year: p.year }]));
   const m = profile.metrics;
   const partialYear = citationsByYear[citationsByYear.length - 1]?.year ?? 2026;
 
-  const yearOf = (date: string) => Number(date.slice(-4));
+  const yearOf = (date: string) => {
+    const year = Number(date.slice(-4));
+    return Number.isFinite(year) ? year : partialYear;
+  };
   const bmdaStart = yearOf(career.bmda.start);
   const bmdaEnd = yearOf(career.bmda.end);
-  const wells = Number((ledger[1]?.figure ?? '4,100').replace(/\D/g, ''));
+  const wells = Number((ledger[1]?.figure ?? '').replace(/\D/g, '')) || 0;
   const pubYears = pubs.items.map((p) => p.year);
   const figures: Figure[] = [
     {
       figure: ledger[0]?.figure ?? '31 years',
-      text: 'at BMDA, from field office to Additional Chief Engineer',
+      text: ledger[0]?.text ?? '',
       drawing: <CareerSteps start={bmdaStart} end={bmdaEnd} posts={career.bmda.roles.map((r) => ({ title: r.title, year: yearOf(r.start) }))} />,
       scale: [String(bmdaStart), String(bmdaEnd)],
     },
     {
       figure: wells.toLocaleString('en'),
-      text: 'deep tube wells given prepaid metering under his project',
+      text: ledger[1]?.text ?? '',
       drawing: <UnitDots total={wells} per={50} />,
       scale: ['One dot for every 50 wells'],
     },
@@ -127,9 +130,24 @@ export default async function Home() {
     },
   ];
 
+  const siteUrl = process.env.SITE_URL ?? 'http://localhost:3000';
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    honorificSuffix: profile.honorific || undefined,
+    jobTitle: `${profile.currentRole.title}, ${profile.currentRole.org.split(',')[0]}`,
+    worksFor: { '@type': 'CollegeOrUniversity', name: profile.currentRole.org.split(',').at(-1)?.trim(), address: `${profile.currentRole.place}, Bangladesh` },
+    alumniOf: [...new Set(career.education.map((e) => e.institution.split(',')[0]!.replace(/\s*\(.*\)$/, '')))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    knowsAbout: profile.interests,
+    sameAs: profile.links.map((l) => l.href).filter((href) => href.startsWith('http')),
+    image: new URL(portraits.formal.src, siteUrl).href,
+  };
+
   return (
-    <>
-      <NavBar name="Dr Md. Iquebal Hossain" items={NAV} />
+    <SmoothScroll>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
+      <NavBar name={profile.shortName} items={NAV} />
 
       <main id="main">
         {/* Hero */}
@@ -139,7 +157,8 @@ export default async function Home() {
               className="hero-fade font-serif text-[clamp(2.7rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]"
               style={{ '--i': 0 } as CSSProperties}
             >
-              Md. Iquebal Hossain, PhD
+              {profile.name}
+              {profile.honorific ? `, ${profile.honorific}` : null}
             </h1>
             <ul className="hero-fade mt-5 flex flex-col items-start gap-2" style={{ '--i': 1 } as CSSProperties}>
               {profile.positions.map((p) => (
@@ -196,21 +215,21 @@ export default async function Home() {
           <div className="relative mx-auto w-full max-w-[30rem] pb-10 md:pb-14">
             <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#e8eeeb]">
               <Image
-                src={photo('prime-ai-seminar').src}
-                alt={photo('prime-ai-seminar').alt}
+                src={pp.hero.src}
+                alt={pp.hero.alt}
                 fill
                 preload
                 quality={85}
                 sizes="(min-width: 768px) 480px, 90vw"
                 className="object-cover"
-                style={{ objectPosition: '28% 40%' }}
+                style={{ objectPosition: pp.hero.focus }}
               />
             </div>
             <figure className="hero-card absolute -left-4 bottom-0 w-[58%] rounded-2xl bg-white p-2 shadow-[0_18px_40px_-12px_rgba(19,36,58,0.35)] sm:-left-10">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-                <Image src={photo('in-the-paddy').src} alt={photo('in-the-paddy').alt} fill sizes="280px" className="object-cover" style={{ objectPosition: '66% 50%' }} />
+                <Image src={pp.heroInset.src} alt={pp.heroInset.alt} fill sizes="280px" className="object-cover" style={{ objectPosition: pp.heroInset.focus }} />
               </div>
-              <figcaption className="px-1.5 pb-1 pt-2 text-[0.85rem] leading-snug text-[#556270]">In the field, Barind Tract</figcaption>
+              <figcaption className="px-1.5 pb-1 pt-2 text-[0.85rem] leading-snug text-[#556270]">{pp.heroInset.caption}</figcaption>
             </figure>
           </div>
         </section>
@@ -262,9 +281,9 @@ export default async function Home() {
           </div>
 
           <div className="mt-16 grid gap-6 sm:grid-cols-3">
-            <Shot photo={photo('canal-bridge')} focus="36% 50%" sizes="(min-width: 640px) 360px, 100vw" />
-            <Shot photo={photo('barind-field-visit')} sizes="(min-width: 640px) 360px, 100vw" />
-            <Shot photo={photo('barind-flipchart')} focus="80% 50%" sizes="(min-width: 640px) 360px, 100vw" />
+            <Shot photo={pp.research1} sizes="(min-width: 640px) 360px, 100vw" />
+            <Shot photo={pp.research2} sizes="(min-width: 640px) 360px, 100vw" />
+            <Shot photo={pp.research3} sizes="(min-width: 640px) 360px, 100vw" />
           </div>
         </section>
 
@@ -295,7 +314,7 @@ export default async function Home() {
               <TimelineEntry org={career.earlyCareer} />
             </ol>
             <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
-              <Shot photo={photo('bmda-farewell')} focus="48% 50%" sizes="320px" />
+              <Shot photo={pp.career} sizes="320px" />
               <div className="rounded-2xl bg-[#f3f6f4] p-6">
                 <h3 className="font-serif text-[1.2rem] font-semibold">Groundwater models he supervised</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-[#556270]">
@@ -465,7 +484,7 @@ export default async function Home() {
 
       <footer className="border-t border-[#dfe5e2]">
         <div className={`${wrap} flex flex-col gap-3 py-8 text-[0.92rem] text-[#556270] sm:flex-row sm:items-center sm:justify-between`}>
-          <p>© 2026 Md. Iquebal Hossain</p>
+          <p>© {partialYear} {profile.name}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {profile.links.map((l) => (
               <li key={l.href}>
@@ -477,6 +496,6 @@ export default async function Home() {
           </ul>
         </div>
       </footer>
-    </>
+    </SmoothScroll>
   );
 }

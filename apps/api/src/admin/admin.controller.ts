@@ -87,7 +87,7 @@ export class AdminController {
   @UseGuards(AdminGuard)
   async save(@Body({ schema: contentPatchSchema }) body: z.infer<typeof contentPatchSchema>) {
     const { version, updatedAt } = await this.store.update(body.baseVersion, (draft) => {
-      Object.assign(draft, body.changes);
+      for (const [key, value] of Object.entries(body.changes)) if (value !== undefined) Object.assign(draft, { [key]: value });
     });
     return { version, updatedAt };
   }

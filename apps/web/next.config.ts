@@ -6,6 +6,10 @@ const API_URL = process.env.API_URL ?? 'http://localhost:4000/api';
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Photo uploads in the admin go through a Server Action; the API caps files at 25 MB.
+    serverActions: { bodySizeLimit: '26mb' },
+  },
   images: {
     qualities: [75, 85],
     formats: ['image/avif', 'image/webp'],

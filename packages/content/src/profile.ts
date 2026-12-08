@@ -3,7 +3,7 @@ import type { LedgerEntry, Profile, RechargeStep, YearCount } from './types.js';
 export const profile: Profile = {
   name: 'Md. Iquebal Hossain',
   honorific: 'PhD',
-  shortName: 'Dr Iquebal Hossain',
+  shortName: 'Dr Md. Iquebal Hossain',
   title: 'Civil engineer specialising in groundwater and irrigation',
   headline: 'A civil engineer who has spent three decades on groundwater, irrigation and managed aquifer recharge in Bangladesh’s drought-prone Barind Tract.',
   currentRole: {

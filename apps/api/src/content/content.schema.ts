@@ -237,11 +237,18 @@ export const siteContentSchema = z.object(contentShape).superRefine((doc, ctx) =
     ctx.addIssue({ code: 'custom', path: ['citationsByYear'], message: 'List each year once, oldest first.' });
 }) satisfies z.ZodType<SiteContent>;
 
-/** A save from the admin: any subset of the document's sections. */
+/**
+ * A save from the admin: any subset of the document's sections. Only the
+ * section names are checked here; the store validates the merged document,
+ * so errors come back with paths the editor can point to.
+ */
 export const contentPatchSchema = z
   .object({
     baseVersion: z.number().int().min(0),
-    changes: z.object(contentShape).partial().strict(),
+    changes: z
+      .object(Object.fromEntries(Object.keys(contentShape).map((k) => [k, z.unknown()])) as Record<keyof typeof contentShape, z.ZodUnknown>)
+      .partial()
+      .strict(),
   })
   .strict();
 

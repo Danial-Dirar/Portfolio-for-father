@@ -3,8 +3,8 @@
 A single-page portfolio for a water resources researcher (groundwater, managed aquifer recharge, Barind Tract).
 
 ```
-apps/web          Next.js 16 (App Router, Cache Components), Tailwind 4, GSAP + ScrollTrigger, Lenis
-apps/api          NestJS 12: profile, publications search, career, gallery, contact form
+apps/web          Next.js 16 (App Router, Cache Components), Tailwind 4, Lenis; the site and its /admin editor
+apps/api          NestJS 12: content store, admin sign-in and photo uploads, publications search, contact form
 packages/content  Typed content shared by both apps (CV data, publications, photo captions)
 ```
 
@@ -21,16 +21,31 @@ The web app reads everything through the API (`API_URL`). If the API is down, it
 `packages/content` directly, so the page still builds and renders; the publication search then
 filters in the browser and says so.
 
-## Edit content
+## Edit content: the admin
 
-All text lives in `packages/content/src/`:
+The site's owner edits everything at **`/admin`**: profile and About text, key figures, career,
+publications, and photos (upload, replace, delete, captions, and which part of a photo stays in view).
 
-- `profile.ts` — headline, summary, links, Scholar metrics, the four recharge steps
-- `publications.ts` — every paper; `featured: true` puts it in "Start with these"
-- `career.ts` — BMDA roles, education, training, service
-- `gallery.ts` — photo stories and captions (photos are in `apps/web/public/photos/`)
+Set the password once on the server (it is never stored in plain text):
 
-Run `pnpm --filter @iqh/content build` after editing (or just restart `pnpm dev`).
+```bash
+pnpm --filter api admin:password   # asks for it; writes ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET to apps/api/.env
+```
+
+Restart the API afterwards. Sessions last 12 hours; changing the password signs everyone out.
+Five wrong passwords in a minute lock that visitor out for the rest of the minute.
+
+How it is stored, all under `apps/api/data/` (keep it on persistent disk and back it up):
+
+- `content.json`: what the site shows. On first run it is copied from `packages/content/src/`.
+  After that the admin is the source of truth; edits to `packages/content` only matter for a fresh install
+  (delete `content.json` to re-seed from the package).
+- `history/`: the version before each save, newest 50 kept. To undo a bad save, stop the API, copy one
+  of these over `content.json` (it has the same shape), and start it again.
+- `uploads/`: uploaded photos, resized to 2400 px and stripped of location and camera data. Files no
+  longer used by any photo are deleted after each save.
+
+Saving in the admin refreshes the public page at once (cache tag `content`).
 
 ## Contact form
 

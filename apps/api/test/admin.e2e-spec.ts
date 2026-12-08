@@ -89,7 +89,7 @@ describe('Admin API (e2e)', () => {
       .set(auth)
       .send({ baseVersion: 1, changes: { profile: { ...doc.content.profile, links } } })
       .expect(400);
-    expect(JSON.stringify(res.body)).toMatch(/https/);
+    expect(res.body.issues).toContainEqual({ path: ['profile', 'links', 0, 'href'], message: expect.stringMatching(/https/) });
     expect((await http().get('/api/profile')).body.profile.links).toHaveLength(doc.content.profile.links.length);
   });
 

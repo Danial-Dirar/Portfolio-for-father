@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Public_Sans, Source_Serif_4 } from 'next/font/google';
-import { profile } from '@iqh/content';
-import { SmoothScroll } from '@/components/SmoothScroll';
+import { getProfile } from '@/lib/data';
 import './globals.css';
 
 const serif = Source_Serif_4({
@@ -23,42 +22,31 @@ const title = 'Dr Md. Iquebal Hossain — groundwater and managed aquifer rechar
 const description =
   'Civil engineer specialising in groundwater and irrigation. Thirty-one years at BMDA, PhD on managed aquifer recharge in the Barind Tract, now Head of Civil Engineering at Prime University, Dhaka.';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: title, template: '%s — Dr Md. Iquebal Hossain' },
-  description,
-  authors: [{ name: profile.name }],
-  keywords: ['managed aquifer recharge', 'groundwater', 'Barind Tract', 'irrigation', 'IWRM', 'BMDA', 'Bangladesh', 'civil engineering'],
-  openGraph: {
-    type: 'profile',
-    title,
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile, portraits } = await getProfile();
+  const share = portraits.formal;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s — ${profile.shortName}` },
     description,
-    url: '/',
-    images: [{ url: '/photos/portrait-formal.jpg', width: 1098, height: 1288, alt: 'Dr Md. Iquebal Hossain' }],
-  },
-  twitter: { card: 'summary', title, description },
-  alternates: { canonical: '/' },
-};
+    authors: [{ name: profile.name }],
+    keywords: ['managed aquifer recharge', 'groundwater', 'Barind Tract', 'irrigation', 'IWRM', 'BMDA', 'Bangladesh', 'civil engineering'],
+    openGraph: {
+      type: 'profile',
+      title,
+      description,
+      url: '/',
+      images: [{ url: share.src, width: share.width, height: share.height, alt: share.alt }],
+    },
+    twitter: { card: 'summary', title, description },
+    alternates: { canonical: '/' },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Md. Iquebal Hossain',
-  honorificSuffix: 'PhD',
-  jobTitle: 'Assistant Professor and Head, Department of Civil Engineering',
-  worksFor: { '@type': 'CollegeOrUniversity', name: 'Prime University', address: 'Dhaka, Bangladesh' },
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Rajshahi University of Engineering & Technology' },
-    { '@type': 'CollegeOrUniversity', name: 'Bangladesh Agricultural University' },
-  ],
-  knowsAbout: profile.interests,
-  sameAs: profile.links.map((l) => l.href),
-  image: `${SITE_URL}/photos/portrait-formal.jpg`,
-};
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -70,8 +58,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           Skip to content
         </a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );
