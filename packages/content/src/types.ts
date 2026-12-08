@@ -102,6 +102,16 @@ export interface Metrics {
   url?: string;
 }
 
+export interface Position {
+  role: string;
+  /** Short name shown as the link, e.g. "BMDA". */
+  org: string;
+  /** Full name, given to the link as its title when `org` is an abbreviation. */
+  orgFull?: string;
+  href: string;
+  current: boolean;
+}
+
 export interface Profile {
   name: string;
   honorific: string;
@@ -110,6 +120,8 @@ export interface Profile {
   title: string;
   headline: string;
   currentRole: { title: string; org: string; place: string; since: string };
+  /** Shown under his name: the current post first, then the former one. */
+  positions: Position[];
   summary: string[];
   interests: string[];
   emails: string[];

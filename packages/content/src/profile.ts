@@ -12,6 +12,16 @@ export const profile: Profile = {
     place: 'Dhaka',
     since: 'January 2026',
   },
+  positions: [
+    { role: 'Head, Department of Civil Engineering', org: 'Prime University', href: 'https://primeuniversity.ac.bd/', current: true },
+    {
+      role: 'Former Additional Chief Engineer',
+      org: 'BMDA',
+      orgFull: 'Barind Multipurpose Development Authority',
+      href: 'https://bmda.gov.bd/',
+      current: false,
+    },
+  ],
   summary: [
     'For thirty-one years he worked at the Barind Multipurpose Development Authority, rising from Assistant Engineer in a field office to Additional Chief Engineer in the planning wing. His work there spanned deep tube wells and buried-pipe networks, solar and prepaid irrigation, drinking water for villages, and the slow job of putting water back into a depleted aquifer.',
     'His doctoral research at RUET produced an onsite treatment unit that cleans pond and canal water so it can be recharged underground without clogging the wells. He now heads the Department of Civil Engineering at Prime University in Dhaka, supervises theses on groundwater sustainability, and advises national working groups on the country’s groundwater future.',

@@ -109,16 +109,42 @@ export default async function Home() {
         {/* Hero */}
         <section className={`${wrap} grid items-center gap-12 pb-16 pt-12 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:pb-24 md:pt-20 lg:gap-16`}>
           <div>
-            <p className="hero-fade inline-flex items-center gap-2 rounded-full bg-[#e5f2ec] px-3.5 py-1.5 text-[0.9rem] font-medium text-[#0a6b4c]" style={{ '--i': 0 } as CSSProperties}>
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#0a6b4c]" />
-              Head, Department of Civil Engineering, Prime University
-            </p>
             <h1
-              className="hero-fade mt-6 font-serif text-[clamp(2.7rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]"
-              style={{ '--i': 1 } as CSSProperties}
+              className="hero-fade font-serif text-[clamp(2.7rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]"
+              style={{ '--i': 0 } as CSSProperties}
             >
               Md. Iquebal Hossain, PhD
             </h1>
+            <ul className="hero-fade mt-5 flex flex-col items-start gap-2" style={{ '--i': 1 } as CSSProperties}>
+              {profile.positions.map((p) => (
+                <li
+                  key={p.org}
+                  className={`inline-flex items-baseline gap-2 rounded-[1.25rem] px-3.5 py-1.5 text-[0.9rem] font-medium leading-snug ${
+                    p.current ? 'bg-recharge-soft text-accent' : 'bg-surface-2 text-[#3c4a59]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 shrink-0 -translate-y-px rounded-full ${p.current ? 'bg-accent' : 'border border-[#8a96a3]'}`}
+                  />
+                  <span>
+                    {p.role},{' '}
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={p.orgFull}
+                      className="font-semibold underline decoration-current/35 underline-offset-[3px] transition-colors hover:decoration-current"
+                    >
+                      {p.org}
+                      <span className="sr-only">
+                        {p.orgFull ? ` (${p.orgFull})` : ''}, opens in a new tab
+                      </span>
+                    </a>
+                  </span>
+                </li>
+              ))}
+            </ul>
             <p className="hero-fade mt-5 text-[clamp(1.2rem,2vw,1.5rem)] font-medium leading-snug text-[#0a6b4c]" style={{ '--i': 2 } as CSSProperties}>
               {profile.title}
             </p>
