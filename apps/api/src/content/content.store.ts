@@ -7,7 +7,14 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { bundledContent, type SiteContent } from '@iqh/content';
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import {
+  mkdir,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { siteContentSchema, toIssues } from './content.schema.js';
 
@@ -56,10 +63,18 @@ export class ContentStore implements OnModuleInit {
     if (raw === undefined) {
       const seed = siteContentSchema.safeParse(bundledContent());
       if (!seed.success) {
-        const first = toIssues(seed.error).slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`);
-        throw new Error(`The bundled content does not pass validation:\n${first.join('\n')}`);
+        const first = toIssues(seed.error)
+          .slice(0, 5)
+          .map((i) => `${i.path.join('.')}: ${i.message}`);
+        throw new Error(
+          `The bundled content does not pass validation:\n${first.join('\n')}`,
+        );
       }
-      this.current = { version: 1, updatedAt: new Date().toISOString(), content: seed.data };
+      this.current = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        content: seed.data,
+      };
       await this.write(this.current);
       this.logger.log(`Seeded ${this.file} from the content package`);
       return;
@@ -68,8 +83,12 @@ export class ContentStore implements OnModuleInit {
     const stored = JSON.parse(raw) as StoredContent;
     const parsed = siteContentSchema.safeParse(stored.content);
     if (!parsed.success) {
-      const first = toIssues(parsed.error).slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`);
-      throw new Error(`${this.file} does not pass validation:\n${first.join('\n')}`);
+      const first = toIssues(parsed.error)
+        .slice(0, 5)
+        .map((i) => `${i.path.join('.')}: ${i.message}`);
+      throw new Error(
+        `${this.file} does not pass validation:\n${first.join('\n')}`,
+      );
     }
     this.current = { ...stored, content: parsed.data };
   }
@@ -134,7 +153,9 @@ export class ContentStore implements OnModuleInit {
         try {
           await listener(next.content);
         } catch (error) {
-          this.logger.warn(`After-save step failed: ${(error as Error).message}`);
+          this.logger.warn(
+            `After-save step failed: ${(error as Error).message}`,
+          );
         }
       }
       return { version: next.version, updatedAt: next.updatedAt, result };
@@ -155,12 +176,20 @@ export class ContentStore implements OnModuleInit {
     await mkdir(this.historyDir, { recursive: true });
     const stamp = stored.updatedAt.replace(/[:.]/g, '-');
     await writeFile(
-      join(this.historyDir, `v${String(stored.version).padStart(5, '0')}-${stamp}.json`),
+      join(
+        this.historyDir,
+        `v${String(stored.version).padStart(5, '0')}-${stamp}.json`,
+      ),
       JSON.stringify(stored) + '\n',
       'utf8',
     );
-    const files = (await readdir(this.historyDir)).filter((f) => f.endsWith('.json')).sort();
-    for (const old of files.slice(0, Math.max(0, files.length - HISTORY_LIMIT))) {
+    const files = (await readdir(this.historyDir))
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    for (const old of files.slice(
+      0,
+      Math.max(0, files.length - HISTORY_LIMIT),
+    )) {
       await rm(join(this.historyDir, old), { force: true });
     }
   }

@@ -169,7 +169,9 @@ export const sections: SectionDef[] = [
         type: 'section',
         title: 'Contact',
         fields: [
+          { type: 'textarea', key: 'profile.contactNote', label: 'Opening sentence of the contact section', rows: 2 },
           { type: 'strings', key: 'profile.emails', label: 'Email addresses', itemLabel: 'email address', input: 'email' },
+          { type: 'text', key: 'profile.phone', label: 'Phone number', hint: 'Optional. Leave empty to keep it off the site. Anyone can see it once it is here.', placeholder: '+880 1711 000000', short: true },
           {
             type: 'group',
             key: 'profile.currentRole',

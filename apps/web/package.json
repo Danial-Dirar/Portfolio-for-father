@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@iqh/content": "workspace:*",
+    "@react-pdf/renderer": "^4.9.2",
     "clsx": "^2.1.1",
     "lenis": "^1.3.30",
     "next": "16.5.0",

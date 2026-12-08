@@ -5,7 +5,7 @@ dist
 !.env.example
 .ui-check
 *.tsbuildinfo
-apps/api/data/messages.jsonl
 apps/api/data/content.json
 apps/api/data/history/
 apps/api/data/uploads/
+apps/api/data/messages.jsonl

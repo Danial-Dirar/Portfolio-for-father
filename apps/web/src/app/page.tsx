@@ -9,7 +9,8 @@ import { PhotoGallery } from '@/components/PhotoGallery';
 import { ProfileLinks } from '@/components/ProfileLinks';
 import { CareerSteps, KeyFigures, UnitDots, YearBars, YearBlocks, type Figure } from '@/components/KeyFigures';
 import { CitationChart } from '@/components/CitationChart';
-import { ContactForm } from '@/components/ContactForm';
+import { CopyText } from '@/components/CopyText';
+import Link from 'next/link';
 import { PublicationExplorer } from '@/components/PublicationExplorer';
 
 const NAV = [
@@ -200,6 +201,12 @@ export default async function Home() {
               <a href="#contact" className="inline-flex h-12 items-center rounded-full bg-[#0a6b4c] px-6 font-medium text-white transition-colors hover:bg-[#085a40]">
                 Get in touch
               </a>
+              <Link
+                href="/cv"
+                className="inline-flex h-12 items-center rounded-full border border-[#13243a] px-6 font-medium transition-colors hover:bg-[#13243a] hover:text-white"
+              >
+                View CV
+              </Link>
               <a
                 href="#publications"
                 className="inline-flex h-12 items-center rounded-full border border-[#13243a] px-6 font-medium transition-colors hover:bg-[#13243a] hover:text-white"
@@ -460,24 +467,81 @@ export default async function Home() {
             <div>
               <h2 className={h2}>Get in touch</h2>
               <p className="mt-4 max-w-[44ch] text-[1.1rem] leading-[1.7] text-deep-soft">
-                For research collaboration, student supervision, consulting on groundwater and irrigation, or an invitation to speak.
+                {profile.contactNote ?? 'For research collaboration, student supervision, consulting on groundwater and irrigation, or an invitation to speak.'}
               </p>
-              <ul className="mt-8 grid gap-2 text-[1.05rem]">
-                {profile.emails.map((e) => (
-                  <li key={e}>
-                    <a href={`mailto:${e}`} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <div className="mt-8">
+                <p className="text-[0.95rem] text-deep-soft">Office</p>
+                <p className="mt-1 text-[1.05rem] leading-relaxed">
+                  {profile.currentRole.title}
+                  <br />
+                  {profile.currentRole.org}, {profile.currentRole.place}
+                </p>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/cv" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-medium text-deep transition-colors hover:bg-[#e5f2ec]">
+                  View CV
+                </Link>
+                <a
+                  href="/cv/pdf"
+                  download
+                  className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 font-medium transition-colors hover:border-white hover:bg-white/10"
+                >
+                  Download CV (PDF)
+                </a>
+              </div>
+            </div>
+
+            <dl className="grid content-start gap-3">
+              {profile.emails.map((e, i) => (
+                <div key={e} className="rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+                  <dt className="text-[0.95rem] text-deep-soft">{i === 0 ? 'Email' : 'Other email'}</dt>
+                  <dd className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                    <a href={`mailto:${e}`} className="min-w-0 text-[1.1rem] font-medium [overflow-wrap:anywhere] underline decoration-white/30 underline-offset-4 hover:decoration-white">
                       {e}
                     </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 text-[0.95rem] leading-relaxed text-deep-soft">
-                {profile.currentRole.title}
-                <br />
-                {profile.currentRole.org}, {profile.currentRole.place}
-              </p>
-            </div>
-            <ContactForm />
+                    <CopyText
+                      value={e}
+                      label="Copy email address"
+                      className="inline-flex h-9 shrink-0 items-center rounded-full border border-white/30 px-4 text-[0.92rem] transition-colors hover:border-white hover:bg-white/10"
+                    />
+                  </dd>
+                </div>
+              ))}
+              {profile.phone && (
+                <div className="rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+                  <dt className="text-[0.95rem] text-deep-soft">Phone</dt>
+                  <dd className="mt-1">
+                    <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`} className="text-[1.1rem] font-medium tabular underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                      {profile.phone}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {profile.links.some((l) => l.kind !== 'email') && (
+                <div className="rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+                  <dt className="text-[0.95rem] text-deep-soft">Research profiles</dt>
+                  <dd className="mt-2">
+                    <ul className="flex flex-wrap gap-2">
+                      {profile.links
+                        .filter((l) => l.kind !== 'email')
+                        .map((l) => (
+                          <li key={l.href}>
+                            <a
+                              href={l.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex h-9 items-center rounded-full border border-white/25 px-4 text-[0.92rem] transition-colors hover:border-white hover:bg-white/10"
+                            >
+                              {l.label}
+                              <span className="sr-only">, opens in a new tab</span>
+                            </a>
+                          </li>
+                        ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
           </div>
         </section>
       </main>

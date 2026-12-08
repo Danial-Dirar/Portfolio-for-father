@@ -16,7 +16,11 @@ import {
 */
 
 const text = (max = 300) =>
-  z.string().trim().min(1, 'This cannot be empty.').max(max, `Keep this under ${max} characters.`);
+  z
+    .string()
+    .trim()
+    .min(1, 'This cannot be empty.')
+    .max(max, `Keep this under ${max} characters.`);
 
 /** Optional text: an empty box is stored as "not set". */
 const optText = (max = 300) =>
@@ -27,28 +31,43 @@ const optText = (max = 300) =>
     .optional()
     .transform((v) => (v ? v : undefined));
 
-const count = z.number().int('Use a whole number.').min(0, 'Use 0 or more.').max(10_000_000);
+const count = z
+  .number()
+  .int('Use a whole number.')
+  .min(0, 'Use 0 or more.')
+  .max(10_000_000);
 const optCount = count.optional();
 
 const webUrl = z
   .string()
   .trim()
-  .refine((v) => /^https?:\/\//i.test(v) && URL.canParse(v), 'Use a full web address starting with https://');
+  .refine(
+    (v) => /^https?:\/\//i.test(v) && URL.canParse(v),
+    'Use a full web address starting with https://',
+  );
 
 const linkHref = z
   .string()
   .trim()
   .refine(
-    (v) => (/^https?:\/\//i.test(v) && URL.canParse(v)) || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    (v) =>
+      (/^https?:\/\//i.test(v) && URL.canParse(v)) ||
+      /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
     'Use a full web address starting with https://, or mailto: and an email address.',
   );
 
 /** "July 1994", "2025" or "Present": the site reads the year from the end. */
-const monthYear = text(40).refine((v) => /(\d{4}|Present)$/.test(v), 'End with a year, like “July 1994”, or write “Present”.');
+const monthYear = text(40).refine(
+  (v) => /(\d{4}|Present)$/.test(v),
+  'End with a year, like “July 1994”, or write “Present”.',
+);
 
 const photoSrc = z
   .string()
-  .regex(/^\/(photos|api\/uploads)\/[a-z0-9-]+\.jpg$/, 'Photo file name is not valid.');
+  .regex(
+    /^\/(photos|api\/uploads)\/[a-z0-9-]+\.jpg$/,
+    'Photo file name is not valid.',
+  );
 
 const photo = z.object({
   src: photoSrc,
@@ -80,17 +99,37 @@ const profile = z.object({
   shortName: text(120),
   title: text(160),
   headline: text(400),
-  currentRole: z.object({ title: text(160), org: text(200), place: text(80), since: text(40) }),
+  currentRole: z.object({
+    title: text(160),
+    org: text(200),
+    place: text(80),
+    since: text(40),
+  }),
   positions: z.array(position).max(6, 'Show at most 6 posts.'),
   summary: z.array(text(2000)).min(1, 'Write at least one paragraph.').max(8),
   interests: z.array(text(80)).max(20),
-  emails: z.array(z.email('Write an email address like name@example.com.').max(200)).max(5),
+  emails: z
+    .array(z.email('Write an email address like name@example.com.').max(200))
+    .max(5),
+  phone: optText(30).refine(
+    (v) => !v || /^\+?[\d\s()-]{6,}$/.test(v),
+    'Write the number with digits, spaces and an optional + at the start, like +880 1711 000000.',
+  ),
+  contactNote: optText(300),
   links: z
     .array(
       z.object({
         label: text(60),
         href: linkHref,
-        kind: z.enum(['orcid', 'scholar', 'researchgate', 'linkedin', 'scopus', 'email', 'other']),
+        kind: z.enum([
+          'orcid',
+          'scholar',
+          'researchgate',
+          'linkedin',
+          'scopus',
+          'email',
+          'other',
+        ]),
       }),
     )
     .max(12),
@@ -117,7 +156,10 @@ const publication = z.object({
   authors: text(800),
   venue: text(300),
   details: optText(300),
-  doi: optText(160).refine((v) => !v || /^10\.\S+\/\S+$/.test(v), 'A DOI starts with 10. and has a slash, like 10.1007/s13201-025-02665-1.'),
+  doi: optText(160).refine(
+    (v) => !v || /^10\.\S+\/\S+$/.test(v),
+    'A DOI starts with 10. and has a slash, like 10.1007/s13201-025-02665-1.',
+  ),
   status: z.enum(['accepted', 'in preparation']).optional(),
   topics: z
     .array(
@@ -171,16 +213,35 @@ const career = z.object({
   academic: z.array(organisation).max(15),
   bmda: organisation,
   earlyCareer: organisation,
-  modellingStudies: z.array(z.object({ title: text(400), years: text(20) })).max(30),
+  modellingStudies: z
+    .array(z.object({ title: text(400), years: text(20) }))
+    .max(30),
   courses: z.array(text(200)).max(40),
-  supervision: z.array(z.object({ title: text(300), body: text(1200), date: optText(40) })).max(30),
-  training: z.array(z.object({ title: text(300), provider: text(300), date: text(40), note: optText(300) })).max(80),
-  service: z.array(z.object({ role: text(200), body: text(600), date: text(60) })).max(40),
-  memberships: z.array(z.object({ title: text(80), body: text(200), id: text(40) })).max(20),
+  supervision: z
+    .array(z.object({ title: text(300), body: text(1200), date: optText(40) }))
+    .max(30),
+  training: z
+    .array(
+      z.object({
+        title: text(300),
+        provider: text(300),
+        date: text(40),
+        note: optText(300),
+      }),
+    )
+    .max(80),
+  service: z
+    .array(z.object({ role: text(200), body: text(600), date: text(60) }))
+    .max(40),
+  memberships: z
+    .array(z.object({ title: text(80), body: text(200), id: text(40) }))
+    .max(20),
 }) satisfies z.ZodType<Career>;
 
 const story = z.object({
-  id: z.string().regex(/^[a-z0-9-]{1,40}$/, 'Use lowercase letters, numbers and dashes.'),
+  id: z
+    .string()
+    .regex(/^[a-z0-9-]{1,40}$/, 'Use lowercase letters, numbers and dashes.'),
   title: text(100),
   lede: text(800),
   photos: z.array(photo).max(300),
@@ -209,33 +270,55 @@ export const contentShape = {
     .max(60),
   portraits: z.object({ formal: photo, field: photo }),
   pagePhotos: z.object(
-    Object.fromEntries(pagePhotoSlots.map((slot) => [slot, pagePhoto])) as Record<(typeof pagePhotoSlots)[number], typeof pagePhoto>,
+    Object.fromEntries(
+      pagePhotoSlots.map((slot) => [slot, pagePhoto]),
+    ) as Record<(typeof pagePhotoSlots)[number], typeof pagePhoto>,
   ),
   career,
   publications: z.array(publication).max(500),
   stories: z.array(story).max(30),
 };
 
-export const siteContentSchema = z.object(contentShape).superRefine((doc, ctx) => {
-  const ids = new Set<string>();
-  doc.publications.forEach((p, i) => {
-    const key = p.id.toLowerCase();
-    if (ids.has(key)) ctx.addIssue({ code: 'custom', path: ['publications', i, 'id'], message: `Another publication already uses the id ${p.id}.` });
-    ids.add(key);
-  });
-  doc.rechargeSteps.forEach((s, i) => {
-    if (s.ref && !ids.has(s.ref.toLowerCase()))
-      ctx.addIssue({ code: 'custom', path: ['rechargeSteps', i, 'ref'], message: `No publication has the id ${s.ref}.` });
-  });
-  const storyIds = new Set<string>();
-  doc.stories.forEach((s, i) => {
-    if (storyIds.has(s.id)) ctx.addIssue({ code: 'custom', path: ['stories', i, 'id'], message: `Another photo group already uses the id ${s.id}.` });
-    storyIds.add(s.id);
-  });
-  const years = doc.citationsByYear.map((c) => c.year);
-  if (years.some((y, i) => i > 0 && y <= years[i - 1]!))
-    ctx.addIssue({ code: 'custom', path: ['citationsByYear'], message: 'List each year once, oldest first.' });
-}) satisfies z.ZodType<SiteContent>;
+export const siteContentSchema = z
+  .object(contentShape)
+  .superRefine((doc, ctx) => {
+    const ids = new Set<string>();
+    doc.publications.forEach((p, i) => {
+      const key = p.id.toLowerCase();
+      if (ids.has(key))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['publications', i, 'id'],
+          message: `Another publication already uses the id ${p.id}.`,
+        });
+      ids.add(key);
+    });
+    doc.rechargeSteps.forEach((s, i) => {
+      if (s.ref && !ids.has(s.ref.toLowerCase()))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['rechargeSteps', i, 'ref'],
+          message: `No publication has the id ${s.ref}.`,
+        });
+    });
+    const storyIds = new Set<string>();
+    doc.stories.forEach((s, i) => {
+      if (storyIds.has(s.id))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['stories', i, 'id'],
+          message: `Another photo group already uses the id ${s.id}.`,
+        });
+      storyIds.add(s.id);
+    });
+    const years = doc.citationsByYear.map((c) => c.year);
+    if (years.some((y, i) => i > 0 && y <= years[i - 1]!))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['citationsByYear'],
+        message: 'List each year once, oldest first.',
+      });
+  }) satisfies z.ZodType<SiteContent>;
 
 /**
  * A save from the admin: any subset of the document's sections. Only the
@@ -246,7 +329,11 @@ export const contentPatchSchema = z
   .object({
     baseVersion: z.number().int().min(0),
     changes: z
-      .object(Object.fromEntries(Object.keys(contentShape).map((k) => [k, z.unknown()])) as Record<keyof typeof contentShape, z.ZodUnknown>)
+      .object(
+        Object.fromEntries(
+          Object.keys(contentShape).map((k) => [k, z.unknown()]),
+        ) as Record<keyof typeof contentShape, z.ZodUnknown>,
+      )
       .partial()
       .strict(),
   })

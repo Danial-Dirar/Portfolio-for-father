@@ -34,6 +34,7 @@ export const profile: Profile = {
     'Water resources and environment',
   ],
   emails: ['mshnukali@gmail.com', 'iquebal_hossain@yahoo.com'],
+  contactNote: 'For research collaboration, student supervision, consulting on groundwater and irrigation, or an invitation to speak.',
   links: [
     { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=Euz_YFYAAAAJ&hl=en', kind: 'scholar' },
     { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Md-Hossain-335', kind: 'researchgate' },

@@ -55,8 +55,14 @@ export function NavBar({ name, items }: { name: string; items: { id: string; lab
             </a>
           ))}
           <a
+            href="/cv"
+            className="inline-flex h-10 items-center rounded-full border border-[#13243a] px-5 text-[0.95rem] font-medium text-[#13243a] transition-colors hover:bg-[#13243a] hover:text-white"
+          >
+            CV
+          </a>
+          <a
             href="#contact"
-            className="inline-flex h-10 items-center rounded-full bg-[#0a6b4c] px-5 text-[0.95rem] font-medium text-white transition-colors hover:bg-[#085a40]"
+            className="-ml-4 inline-flex h-10 items-center rounded-full bg-[#0a6b4c] px-5 text-[0.95rem] font-medium text-white transition-colors hover:bg-[#085a40]"
           >
             Contact
           </a>
@@ -89,6 +95,11 @@ export function NavBar({ name, items }: { name: string; items: { id: string; lab
               </a>
             </li>
           ))}
+          <li>
+            <a href="/cv" className="block rounded-lg px-3 py-2.5 text-[1.05rem] text-[#13243a]">
+              CV
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

@@ -4,7 +4,7 @@ A single-page portfolio for a water resources researcher (groundwater, managed a
 
 ```
 apps/web          Next.js 16 (App Router, Cache Components), Tailwind 4, Lenis; the site and its /admin editor
-apps/api          NestJS 12: content store, admin sign-in and photo uploads, publications search, contact form
+apps/api          NestJS 12: content store, admin sign-in and photo uploads, publications search
 packages/content  Typed content shared by both apps (CV data, publications, photo captions)
 ```
 
@@ -47,15 +47,17 @@ How it is stored, all under `apps/api/data/` (keep it on persistent disk and bac
 
 Saving in the admin refreshes the public page at once (cache tag `content`).
 
-## Contact form
+## The CV
 
-Messages are validated by the API and appended to `apps/api/data/messages.jsonl`.
-Set `CONTACT_WEBHOOK_URL` to forward each one to an email relay or chat webhook.
+`/cv` shows the CV as a page (with a Print button) and `/cv/pdf` downloads it as an A4 PDF
+(`@react-pdf/renderer`, standard fonts). Both are built from the same content as the site
+(`apps/web/src/lib/cv.ts`), so an edit in the admin shows up in the CV too. Personal details
+such as date of birth, home address and referees are not part of the content and never appear.
 
 ## Checks
 
 ```bash
-pnpm --filter api test:e2e   # API behaviour (search, filters, validation, honeypot)
+pnpm --filter api test:e2e   # API behaviour (search, filters, admin sign-in, saves, uploads)
 pnpm lint && pnpm typecheck
 pnpm build
 ```

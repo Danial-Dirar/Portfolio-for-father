@@ -249,3 +249,15 @@ html.lenis body {
 dialog::backdrop {
   background: rgb(11 22 34 / 0.92);
 }
+
+/* The CV prints on A4 with room for a binding edge. */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm;
+  }
+  /* Everything is sized in rem, so this scales the whole sheet to print size. */
+  html {
+    font-size: 12px;
+  }
+}

@@ -202,6 +202,10 @@ export interface Profile {
   summary: string[];
   interests: string[];
   emails: string[];
+  /** Optional; shown in the contact section only when set. */
+  phone?: string;
+  /** The sentence that opens the contact section. */
+  contactNote?: string;
   links: Link[];
   metrics?: Metrics;
 }
