@@ -1,8 +1,9 @@
-import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
+import { Document, Font, Link, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { authorParts, citation, OWN_NAME, type Cv, type CvEntry } from '@/lib/cv';
 
 /*
-  The CV as an A4 PDF. It uses the PDF standard fonts (Helvetica and Times),
+  The CV as an A4 PDF, drawn in the browser when the visitor downloads it
+  (DownloadCvButton), so it works on a static host too. It uses the PDF standard fonts (Helvetica and Times),
   so nothing has to be downloaded or embedded; those fonts only cover the
   Windows-1252 characters, so text passes through `pdfText` first.
 */
@@ -95,7 +96,7 @@ function Entry({ e }: { e: CvEntry }) {
   );
 }
 
-function CvDocument({ cv }: { cv: Cv }) {
+export function CvDocument({ cv }: { cv: Cv }) {
   const fullName = cv.honorific ? `${cv.name}, ${cv.honorific}` : cv.name;
   return (
     <Document title={t(`${cv.name}: curriculum vitae`)} author={t(cv.name)} subject="Curriculum vitae" language="en">
@@ -184,4 +185,3 @@ function CvDocument({ cv }: { cv: Cv }) {
   );
 }
 
-export const renderCvPdf = (cv: Cv) => renderToBuffer(<CvDocument cv={cv} />);

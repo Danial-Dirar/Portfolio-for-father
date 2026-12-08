@@ -1,10 +1,10 @@
 import type { Career, Organisation, Profile, Publication, PublicationKind } from '@iqh/content';
-import { getCareer, getProfile, getPublications } from '@/lib/data';
 
 /*
   The CV, built from the same content the site and the admin use, so it is
-  never out of date. The web page (/cv) and the PDF (/cv/pdf) both render
-  this model. Personal details (birth date, home address, referees) are not
+  never out of date. The web page (/cv) and the PDF, drawn in the browser
+  when it is downloaded, both render this model. It has no server imports,
+  so the browser can load it. Personal details (birth date, home address, referees) are not
   part of the content and never appear here.
 */
 
@@ -143,11 +143,6 @@ export function buildCv(profile: Profile, career: Career, publications: Publicat
     summary: profile.summary,
     sections,
   };
-}
-
-export async function getCv(): Promise<Cv> {
-  const [{ profile }, career, pubs] = await Promise.all([getProfile(), getCareer(), getPublications()]);
-  return buildCv(profile, career, pubs.items);
 }
 
 /** Authors split so that his own name can be set in bold. */

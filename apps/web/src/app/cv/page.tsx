@@ -2,7 +2,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { PrintButton } from '@/components/PrintButton';
-import { authorParts, citation, getCv, OWN_NAME, type CvEntry } from '@/lib/cv';
+import { DownloadCvButton } from '@/components/DownloadCvButton';
+import { authorParts, citation, OWN_NAME, type CvEntry } from '@/lib/cv';
+import { getCv } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'CV',
@@ -53,11 +55,9 @@ export default async function CvPage() {
           <Link href="/" className="font-medium text-accent underline-offset-[3px] hover:underline">
             Back to the site
           </Link>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <PrintButton className={`${pill} border border-[#c5d0cb] bg-card hover:border-text`} />
-            <a href="/cv/pdf" download className={`${pill} bg-accent text-white hover:bg-[#08583e]`}>
-              Download PDF
-            </a>
+            <DownloadCvButton cv={cv} className={`${pill} bg-accent text-white hover:bg-[#08583e] disabled:cursor-wait disabled:opacity-80`} />
           </div>
         </div>
       </header>

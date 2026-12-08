@@ -49,10 +49,19 @@ Saving in the admin refreshes the public page at once (cache tag `content`).
 
 ## The CV
 
-`/cv` shows the CV as a page (with a Print button) and `/cv/pdf` downloads it as an A4 PDF
-(`@react-pdf/renderer`, standard fonts). Both are built from the same content as the site
-(`apps/web/src/lib/cv.ts`), so an edit in the admin shows up in the CV too. Personal details
-such as date of birth, home address and referees are not part of the content and never appear.
+`/cv` shows the CV as a page with Print and Download PDF. The PDF is drawn in the browser
+(`@react-pdf/renderer`, standard fonts) when the button is pressed, so it also works on a static host.
+Both are built from the same content as the site (`apps/web/src/lib/cv.ts`), so an edit shows up in
+the CV too. Personal details such as date of birth, home address and referees are not part of the
+content and never appear.
+
+## Publishing: GitHub Pages
+
+`.github/workflows/pages.yml` publishes https://iquebal-hossain.github.io on every push to `main`
+(repository Settings → Pages → Source: GitHub Actions). GitHub Pages runs no server, so that build
+(`STATIC_EXPORT=1`) leaves out the admin and reads the content from `packages/content`: to change the
+public site, edit those files and push. Try the same build locally on a copy, since it deletes the
+admin folders first (see the workflow). The admin and API need a server to run on.
 
 ## Checks
 

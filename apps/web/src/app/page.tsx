@@ -479,15 +479,8 @@ export default async function Home() {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/cv" className="inline-flex h-12 items-center rounded-full bg-card px-6 font-medium text-deep transition-colors hover:bg-[#e5f2ec]">
-                  View CV
+                  View or download CV
                 </Link>
-                <a
-                  href="/cv/pdf"
-                  download
-                  className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 font-medium transition-colors hover:border-white hover:bg-white/10"
-                >
-                  Download CV (PDF)
-                </a>
               </div>
             </div>
 
