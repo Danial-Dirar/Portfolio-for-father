@@ -18,7 +18,7 @@ export function PasswordForm() {
     <>
       <p className="max-w-[62ch] text-[1.05rem] text-text-soft">
         {hasPassword
-          ? 'A password is set. Choosing a new one here makes the old one stop working, about a minute after you save.'
+          ? 'A password is set. You can choose a new one here; the sign-in page uses it about a minute after you save.'
           : 'No password is set yet. Choose one, and from then on you can sign in with it on any phone or computer.'}
       </p>
       <form
@@ -105,6 +105,10 @@ export function PasswordForm() {
         <p className="mt-2">
           A GitHub key lasts until the date chosen when it was made. When it runs out, make a new key, sign in with it, and save the password here again (the same
           password is fine).
+        </p>
+        <p className="mt-2">
+          If someone else may know the password, changing it here is not enough: the site’s history keeps the old locked key, which the old password still opens.
+          Delete the key on GitHub, make a new one, sign in with it, and then choose a new password.
         </p>
       </div>
     </>

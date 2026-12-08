@@ -44,7 +44,9 @@ GitHub key (a fine-grained personal access token):
   is then stored on the site locked with that password (`apps/web/public/editor-key.json`:
   PBKDF2-SHA256, 600,000 rounds, then AES-GCM), so any device can sign in with the password alone.
   The password is never stored. A new key (the old one ran out or was deleted) means signing in with
-  the new key and saving the password again.
+  the new key and saving the password again. Changing the password does not lock out the old one: the
+  old `editor-key.json` stays in git history and still unlocks the same key. If a password leaks,
+  delete the key on GitHub, make a new one, and set the password again.
 - Each save is one commit (“Edit Profile in the site editor”, “Photos: …”) that rewrites
   `content.json` and adds any new photos. A save is refused if `content.json` changed on GitHub since
   the page was opened, so two devices never overwrite each other.
