@@ -55,7 +55,7 @@ function TimelineEntry({ org, highlight }: { org: Organisation; highlight?: bool
     <li className="relative pb-12 pl-10 last:pb-0 sm:pl-14">
       <span
         aria-hidden="true"
-        className={`absolute left-0 top-1.5 grid size-[1.375rem] place-items-center rounded-full border-2 bg-white ${highlight ? 'border-[#0a6b4c]' : 'border-[#9fb0a9]'}`}
+        className={`absolute left-0 top-1.5 grid size-[1.375rem] place-items-center rounded-full border-2 bg-card ${highlight ? 'border-[#0a6b4c]' : 'border-[#9fb0a9]'}`}
       >
         {highlight && <span className="size-2 rounded-full bg-[#0a6b4c]" />}
       </span>
@@ -66,7 +66,7 @@ function TimelineEntry({ org, highlight }: { org: Organisation; highlight?: bool
       {org.place && <p className="text-[0.95rem] text-[#556270]">{org.place}</p>}
       <ol className="mt-4 grid gap-3">
         {org.roles.map((r) => (
-          <li key={r.title + r.start} className="rounded-xl border border-[#dfe5e2] bg-white p-4 sm:p-5">
+          <li key={r.title + r.start} className="rounded-xl border border-rule bg-card p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="font-semibold leading-snug">
                 {r.title}
@@ -232,7 +232,7 @@ export default async function Home() {
                 style={{ objectPosition: pp.hero.focus }}
               />
             </div>
-            <figure className="hero-card absolute -left-4 bottom-0 w-[58%] rounded-2xl bg-white p-2 shadow-[0_18px_40px_-12px_rgba(19,36,58,0.35)] sm:-left-10">
+            <figure className="hero-card absolute -left-4 bottom-0 w-[58%] rounded-2xl bg-card p-2 shadow-[0_18px_40px_-12px_rgba(19,36,58,0.35)] sm:-left-10">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
                 <Image src={pp.heroInset.src} alt={pp.heroInset.alt} fill sizes="280px" className="object-cover" style={{ objectPosition: pp.heroInset.focus }} />
               </div>
@@ -260,7 +260,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="grid content-start gap-5">
-              <div className="rounded-2xl border border-[#dfe5e2] p-6">
+              <div className="rounded-2xl border border-rule p-6">
                 <h3 className="font-serif text-[1.3rem] font-semibold">Areas of work</h3>
                 <ul className="mt-4 grid gap-2.5">
                   {profile.interests.map((i) => (
@@ -271,7 +271,7 @@ export default async function Home() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-[#dfe5e2] p-6">
+              <div className="rounded-2xl border border-rule p-6">
                 <h3 className="font-serif text-[1.3rem] font-semibold">Education</h3>
                 <ol className="mt-4 grid gap-4">
                   {career.education.map((e) => (
@@ -311,7 +311,7 @@ export default async function Home() {
           <Heading title="Experience">Thirty-one years in government engineering, and now the head of a university department.</Heading>
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
             <ol className="timeline relative">
-              <span aria-hidden="true" className="absolute bottom-2 left-[0.625rem] top-3 w-0.5 bg-[#dfe5e2]">
+              <span aria-hidden="true" className="absolute bottom-2 left-[0.625rem] top-3 w-0.5 bg-rule">
                 <span className="timeline-fill absolute inset-0 origin-top bg-[#0a6b4c]" />
               </span>
               {career.academic.map((org, i) => (
@@ -322,7 +322,7 @@ export default async function Home() {
             </ol>
             <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
               <Shot photo={pp.career} sizes="320px" />
-              <div className="rounded-2xl bg-[#f3f6f4] p-6">
+              <div className="rounded-2xl bg-surface-2 p-6">
                 <h3 className="font-serif text-[1.2rem] font-semibold">Groundwater models he supervised</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-[#556270]">
                   {career.modellingStudies.length} regional studies with the Institute of Water Modelling, {career.modellingStudies[0]?.years.slice(0, 4)} to{' '}
@@ -344,20 +344,20 @@ export default async function Home() {
         </section>
 
         {/* Publications */}
-        <section id="publications" className="scroll-mt-16 border-t border-[#dfe5e2] bg-[#f3f6f4] py-20 md:py-28">
+        <section id="publications" className="scroll-mt-16 border-t border-rule bg-surface-2 py-20 md:py-28">
           <div className={wrap}>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-end">
               <Heading title="Publications">
                 {pubs.count} publications on groundwater, irrigation and recharge. A selection is below; the full list can be searched.
               </Heading>
-              <div className="rounded-2xl bg-white p-5">
+              <div className="rounded-2xl bg-card p-5">
                 <CitationChart data={citationsByYear} partialYear={partialYear} />
               </div>
             </div>
 
             <ul className="mt-12 grid gap-5 md:grid-cols-2">
               {featured.map((p) => (
-                <li key={p.id} className="flex flex-col rounded-2xl border border-[#dfe5e2] bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-14px_rgba(19,36,58,0.3)]">
+                <li key={p.id} className="flex flex-col rounded-2xl border border-rule bg-card p-6 transition-shadow hover:shadow-[0_12px_30px_-14px_rgba(19,36,58,0.3)]">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#556270]">
                     <span className="rounded-full bg-[#e5f2ec] px-2.5 py-0.5 font-medium text-[#0a6b4c]">{p.year}</span>
                     {typeof p.citations === 'number' && p.citations > 0 && <span>Cited by {p.citations}</span>}
@@ -379,7 +379,7 @@ export default async function Home() {
               ))}
             </ul>
 
-            <details className="group mt-10 rounded-2xl border border-[#dfe5e2] bg-white">
+            <details className="group mt-10 rounded-2xl border border-rule bg-card">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
                 <span className="font-serif text-[1.3rem] font-semibold">Search all {pubs.count} publications</span>
                 <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-[#cfd8d4] text-xl leading-none transition-transform group-open:rotate-45">
@@ -397,7 +397,7 @@ export default async function Home() {
         <section id="teaching" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
           <Heading title="Teaching and service">He teaches undergraduate civil engineering, supervises research on groundwater and sits on national committees.</Heading>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+            <div className="rounded-2xl border border-rule p-6">
               <h3 className="font-serif text-[1.3rem] font-semibold">Courses</h3>
               <ul className="mt-4 grid gap-2.5">
                 {career.courses.map((c) => (
@@ -408,7 +408,7 @@ export default async function Home() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+            <div className="rounded-2xl border border-rule p-6">
               <h3 className="font-serif text-[1.3rem] font-semibold">Supervision</h3>
               <ul className="mt-4 grid gap-5">
                 {career.supervision.map((s) => (
@@ -419,7 +419,7 @@ export default async function Home() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-[#dfe5e2] p-6">
+            <div className="rounded-2xl border border-rule p-6">
               <h3 className="font-serif text-[1.3rem] font-semibold">Committees and memberships</h3>
               <ul className="mt-4 grid gap-4">
                 {career.service.map((s) => (
@@ -438,7 +438,7 @@ export default async function Home() {
               </ul>
             </div>
           </div>
-          <details className="mt-5 rounded-2xl border border-[#dfe5e2] p-6">
+          <details className="mt-5 rounded-2xl border border-rule p-6">
             <summary className="cursor-pointer font-serif text-[1.2rem] font-semibold">Professional training ({career.training.length} courses)</summary>
             <ol className="mt-4 grid gap-3 md:grid-cols-2 md:gap-x-10">
               {career.training.map((t) => (
@@ -454,7 +454,7 @@ export default async function Home() {
         </section>
 
         {/* Photos */}
-        <section id="gallery" className="scroll-mt-16 border-t border-[#dfe5e2] bg-[#f3f6f4] py-20 md:py-28">
+        <section id="gallery" className="scroll-mt-16 border-t border-rule bg-surface-2 py-20 md:py-28">
           <div className={wrap}>
             <Heading title="Photos" />
             <PhotoGallery stories={gallery.stories} />
@@ -478,7 +478,7 @@ export default async function Home() {
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/cv" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-medium text-deep transition-colors hover:bg-[#e5f2ec]">
+                <Link href="/cv" className="inline-flex h-12 items-center rounded-full bg-card px-6 font-medium text-deep transition-colors hover:bg-[#e5f2ec]">
                   View CV
                 </Link>
                 <a
@@ -546,7 +546,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-[#dfe5e2]">
+      <footer className="border-t border-rule">
         <div className={`${wrap} flex flex-col gap-3 py-8 text-[0.92rem] text-[#556270] sm:flex-row sm:items-center sm:justify-between`}>
           <p>© {partialYear} {profile.name}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">

@@ -86,7 +86,7 @@ export function CitationChart({ data, partialYear }: { data: { year: number; cou
         {active && (
           <div
             role="status"
-            className="pointer-events-none absolute -top-2 rounded border border-rule bg-surface px-2.5 py-1.5 font-sans text-xs shadow-sm"
+            className="pointer-events-none absolute -top-2 rounded border border-rule bg-card px-2.5 py-1.5 font-sans text-xs shadow-sm"
             style={{ left: `${((pad.left + (hover ?? 0) * slot + slot / 2) / W) * 100}%`, transform: 'translate(-50%, -100%)' }}
           >
             <span className="figures font-medium">{active.count}</span> citations in {active.year}

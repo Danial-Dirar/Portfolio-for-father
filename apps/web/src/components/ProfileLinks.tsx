@@ -22,7 +22,7 @@ export function ProfileLinks({ links, className }: { links: Link[]; className?: 
               target="_blank"
               rel="noreferrer"
               style={{ '--brand': brand?.color ?? 'var(--accent)' } as CSSProperties}
-              className="group inline-flex h-11 w-full items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--brand)_30%,var(--rule))] bg-white pl-3 pr-4 text-[0.92rem] font-medium text-text shadow-[0_1px_2px_rgba(19,36,58,0.06)] transition-[translate,box-shadow,border-color,background-color] duration-200 ease-out hover:border-[var(--brand)] hover:bg-[color-mix(in_srgb,var(--brand)_9%,white)] hover:shadow-[0_12px_22px_-12px_var(--brand)] motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1"
+              className="group inline-flex h-11 w-full items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--brand)_30%,var(--rule))] bg-card pl-3 pr-4 text-[0.92rem] font-medium text-text shadow-[0_1px_2px_rgba(19,36,58,0.06)] transition-[translate,box-shadow,border-color,background-color] duration-200 ease-out hover:border-[var(--brand)] hover:bg-[color-mix(in_srgb,var(--brand)_9%,white)] hover:shadow-[0_12px_22px_-12px_var(--brand)] motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1"
             >
               {brand && (
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.05rem] shrink-0 fill-[var(--brand)] transition-[scale] duration-200 ease-out motion-safe:group-hover:scale-110">

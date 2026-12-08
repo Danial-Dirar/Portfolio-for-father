@@ -48,13 +48,13 @@ export default async function CvPage() {
 
   return (
     <div className="min-h-dvh bg-surface-2 print:bg-white">
-      <header className="sticky top-0 z-10 border-b border-rule bg-white/95 backdrop-blur print:hidden">
+      <header className="sticky top-0 z-10 border-b border-rule bg-surface/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-[52rem] flex-wrap items-center justify-between gap-3 px-5 py-3">
           <Link href="/" className="font-medium text-accent underline-offset-[3px] hover:underline">
             Back to the site
           </Link>
           <div className="flex flex-wrap gap-2">
-            <PrintButton className={`${pill} border border-[#c5d0cb] bg-white hover:border-text`} />
+            <PrintButton className={`${pill} border border-[#c5d0cb] bg-card hover:border-text`} />
             <a href="/cv/pdf" download className={`${pill} bg-accent text-white hover:bg-[#08583e]`}>
               Download PDF
             </a>
@@ -63,7 +63,7 @@ export default async function CvPage() {
       </header>
 
       <main id="main" className="mx-auto max-w-[52rem] sm:px-5 sm:py-10 print:max-w-none print:p-0">
-        <article className="bg-white px-5 py-10 text-[1rem] leading-relaxed sm:rounded sm:px-[15mm] sm:py-[16mm] sm:shadow-[0_1px_2px_rgba(19,36,58,0.06),0_12px_40px_-18px_rgba(19,36,58,0.25)] print:p-0 print:shadow-none">
+        <article className="bg-card print:bg-white px-5 py-10 text-[1rem] leading-relaxed sm:rounded sm:px-[15mm] sm:py-[16mm] sm:shadow-[0_1px_2px_rgba(19,36,58,0.06),0_12px_40px_-18px_rgba(19,36,58,0.25)] print:p-0 print:shadow-none">
           <header>
             <p className="text-[0.85rem] font-medium uppercase tracking-[0.08em] text-accent">Curriculum vitae</p>
             <h1 className="mt-1 font-serif text-[2.3rem] font-semibold leading-[1.1] tracking-[-0.015em]">

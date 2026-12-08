@@ -118,7 +118,7 @@ export function PublicationExplorer({ initial }: { initial: Publication[] }) {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="e.g. recharge, Bari, Applied Water Science"
-              className="mt-2 h-11 w-full rounded-md border border-rule bg-surface px-3 text-base text-text placeholder:text-text-soft/70 focus-visible:border-accent"
+              className="mt-2 h-11 w-full rounded-md border border-rule bg-card px-3 text-base text-text placeholder:text-text-soft/70 focus-visible:border-accent"
             />
           </div>
           <div>
@@ -129,7 +129,7 @@ export function PublicationExplorer({ initial }: { initial: Publication[] }) {
               id={topicId}
               value={topic}
               onChange={(e) => setTopic(e.target.value as Topic | 'all')}
-              className="mt-2 h-11 w-full rounded-md border border-rule bg-surface px-3 text-base text-text"
+              className="mt-2 h-11 w-full rounded-md border border-rule bg-card px-3 text-base text-text"
             >
               <option value="all">All topics</option>
               {TOPICS.map((t) => (

@@ -63,7 +63,7 @@ export function CareerSteps({ start, end, posts }: { start: number; end: number;
       <path d={`${d} V ${H} H ${x(start)} Z`} fill="#e5f2ec" />
       <path d={d} fill="none" stroke={GREEN} strokeWidth="2" strokeLinejoin="round" pathLength={1} className="draw-on-view" />
       {levels.map((s) => (
-        <circle key={s.year} cx={x(s.year)} cy={y(s.level)} r={s === last ? 4 : 2.5} fill={s === last ? GREEN : '#fff'} stroke={GREEN} strokeWidth="1.5" />
+        <circle key={s.year} cx={x(s.year)} cy={y(s.level)} r={s === last ? 4 : 2.5} fill={s === last ? GREEN : 'var(--surface)'} stroke={GREEN} strokeWidth="1.5" />
       ))}
     </svg>
   );

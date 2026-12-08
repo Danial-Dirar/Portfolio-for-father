@@ -1,13 +1,15 @@
 @import 'tailwindcss';
 
 /*
-  Palette: white page, navy ink, Bangladesh green.
+  Palette: a soft sage-grey page (pure white glared), navy ink, Bangladesh green.
+  Cards sit a step lighter than the page, banded sections a step darker.
   The "deep" tokens colour the green contact card.
 */
 :root {
-  --surface: #ffffff;
-  --surface-2: #f3f6f4;
-  --rule: #dfe5e2;
+  --surface: #f2f5f1;
+  --surface-2: #e7ece6;
+  --card: #fafbf8;
+  --rule: #d6ded8;
   --text: #13243a;
   --text-soft: #556270;
   --accent: #0a6b4c;
@@ -28,6 +30,7 @@
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
   --color-rule: var(--rule);
   --color-text: var(--text);
   --color-text-soft: var(--text-soft);

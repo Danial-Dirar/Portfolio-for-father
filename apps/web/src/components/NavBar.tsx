@@ -43,7 +43,7 @@ export function NavBar({ name, items }: { name: string; items: { id: string; lab
     );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#dfe5e2] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-rule bg-surface/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a href="#top" className="font-serif text-[1.15rem] font-semibold tracking-[-0.01em] text-[#13243a]">
           {name}
@@ -81,7 +81,7 @@ export function NavBar({ name, items }: { name: string; items: { id: string; lab
         id={menuId}
         aria-label="Sections"
         hidden={!open}
-        className="border-t border-[#dfe5e2] bg-white px-5 pb-5 pt-2 sm:px-8 lg:hidden"
+        className="border-t border-rule bg-card px-5 pb-5 pt-2 sm:px-8 lg:hidden"
       >
         <ul className="grid gap-1">
           {[...items, { id: 'contact', label: 'Contact' }].map((i) => (
