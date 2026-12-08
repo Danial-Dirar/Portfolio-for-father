@@ -8,6 +8,7 @@ const items = [
   { href: '/admin', label: 'Start' },
   ...sections.map((s) => ({ href: `/admin/${s.slug}`, label: s.nav })),
   { href: '/admin/photos', label: 'Photos' },
+  { href: '/admin/password', label: 'Password' },
 ];
 
 export function AdminNav() {
@@ -16,7 +17,7 @@ export function AdminNav() {
     <nav aria-label="Editor sections" className="-mx-5 overflow-x-auto border-b border-rule px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:border-0 lg:px-0 lg:pt-10">
       <ul className="flex gap-1 py-2 lg:sticky lg:top-8 lg:flex-col lg:py-0">
         {items.map((item) => {
-          const current = pathname === item.href;
+          const current = pathname.replace(/\/$/, '') === item.href;
           return (
             <li key={item.href} className="shrink-0">
               <Link

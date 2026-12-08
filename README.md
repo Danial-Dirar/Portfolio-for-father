@@ -40,6 +40,11 @@ GitHub key (a fine-grained personal access token):
   Read and write. The sign-in page shows the same steps.
 - The key is kept only in that browser (`localStorage`) and sent only to api.github.com. Sign out
   removes it. To lock everyone out, delete the key on GitHub.
+- **Editor password.** After signing in with the key once, set a password under *Password*. The key
+  is then stored on the site locked with that password (`apps/web/public/editor-key.json`:
+  PBKDF2-SHA256, 600,000 rounds, then AES-GCM), so any device can sign in with the password alone.
+  The password is never stored. A new key (the old one ran out or was deleted) means signing in with
+  the new key and saving the password again.
 - Each save is one commit (“Edit Profile in the site editor”, “Photos: …”) that rewrites
   `content.json` and adds any new photos. A save is refused if `content.json` changed on GitHub since
   the page was opened, so two devices never overwrite each other.

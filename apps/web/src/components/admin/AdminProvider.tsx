@@ -2,7 +2,8 @@
 
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { siteContentSchema, toIssues, type SiteContent } from '@iqh/content';
-import { checkAccess, commitContent, GitHubError, readContent, toSaveError, type ContentDoc, type NewFile, type SaveResult } from '@/lib/github';
+import { lockKey, LOCK_FILE } from '@/lib/editor-lock';
+import { checkAccess, commitContent, fileExists, GitHubError, putTextFile, readContent, toSaveError, type ContentDoc, type NewFile, type SaveResult } from '@/lib/github';
 import { SignIn } from './SignIn';
 import { button } from './ui';
 
@@ -17,6 +18,9 @@ interface Admin {
   doc: ContentDoc;
   /** Changes on each reload (not on each save), so editors can start over from fresh content. */
   loadId: number;
+  /** Whether an editor password is set, so other devices can sign in with it. */
+  hasPassword: boolean;
+  setPassword: (password: string) => Promise<SaveResult>;
   save: (changes: Partial<SiteContent>, options: { message: string; files?: NewFile[] }) => Promise<SaveResult>;
   reload: () => Promise<void>;
   signOut: () => void;
@@ -34,7 +38,7 @@ type State =
   | { phase: 'checking' }
   | { phase: 'signed-out'; notice?: string }
   | { phase: 'error'; message: string }
-  | { phase: 'ready'; doc: ContentDoc; loadId: number };
+  | { phase: 'ready'; doc: ContentDoc; loadId: number; hasPassword: boolean };
 
 export function AdminProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>({ phase: 'checking' });
@@ -49,9 +53,9 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      const doc = await readContent(key);
+      const [doc, hasPassword] = await Promise.all([readContent(key), fileExists(key, LOCK_FILE)]);
       latest.current = doc;
-      setState((s) => ({ phase: 'ready', doc, loadId: (s.phase === 'ready' ? s.loadId : 0) + 1 }));
+      setState((s) => ({ phase: 'ready', doc, hasPassword, loadId: (s.phase === 'ready' ? s.loadId : 0) + 1 }));
     } catch (error) {
       if (error instanceof GitHubError && (error.status === 401 || error.status === 404)) {
         localStorage.removeItem(KEY);
@@ -98,6 +102,19 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const setPassword: Admin['setPassword'] = async (password) => {
+    const key = token.current;
+    if (!key) return { ok: false, reason: 'signed-out', message: 'You are signed out. Sign in again, then set the password.' };
+    try {
+      const lock = await lockKey(key, password);
+      await putTextFile(key, LOCK_FILE, `${JSON.stringify(lock, null, 2)}\n`, 'Set the editor password');
+      setState((s) => (s.phase === 'ready' ? { ...s, hasPassword: true } : s));
+      return { ok: true, savedAt: new Date().toISOString() };
+    } catch (error) {
+      return toSaveError(error);
+    }
+  };
+
   if (state.phase === 'checking')
     return (
       <p role="status" className="px-5 py-24 text-center text-text-soft">
@@ -121,5 +138,5 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       </div>
     );
 
-  return <AdminCtx value={{ doc: state.doc, loadId: state.loadId, save, reload: () => load(), signOut }}>{children}</AdminCtx>;
+  return <AdminCtx value={{ doc: state.doc, loadId: state.loadId, hasPassword: state.hasPassword, setPassword, save, reload: () => load(), signOut }}>{children}</AdminCtx>;
 }

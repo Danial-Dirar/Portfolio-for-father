@@ -97,6 +97,29 @@ export async function checkAccess(token: string) {
   }
 }
 
+/** Whether a file is on the main branch now. */
+export async function fileExists(token: string, path: string) {
+  try {
+    await gh(token, `/contents/${path}?ref=${REPO.branch}`);
+    return true;
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return false;
+    throw error;
+  }
+}
+
+/** Writes one text file on the main branch as its own commit. */
+export async function putTextFile(token: string, path: string, body: string, message: string) {
+  let sha: string | undefined;
+  try {
+    sha = (await gh<{ sha: string }>(token, `/contents/${path}?ref=${REPO.branch}`)).sha;
+  } catch (error) {
+    if (!(error instanceof GitHubError && error.status === 404)) throw error;
+  }
+  const content = btoa(Array.from(new TextEncoder().encode(body), (b) => String.fromCharCode(b)).join(''));
+  await gh(token, `/contents/${path}`, { method: 'PUT', body: { message, content, branch: REPO.branch, ...(sha ? { sha } : {}) } });
+}
+
 /** Reads the content as it is now on GitHub. */
 export async function readContent(token: string): Promise<ContentDoc> {
   const head = await headOf(token);

@@ -10,7 +10,7 @@ const when = (iso: string) =>
 
 /** The start page: one card per part of the site, with what is in it now. */
 export function Overview() {
-  const { doc } = useAdmin();
+  const { doc, hasPassword } = useAdmin();
   const { content } = doc;
   const photos = content.stories.reduce((n, s) => n + s.photos.length, 0);
   const counts: Record<string, string> = {
@@ -26,6 +26,15 @@ export function Overview() {
 
   return (
     <>
+      {!hasPassword && (
+        <p className="mt-6 max-w-[62ch] rounded-xl border border-accent/40 bg-recharge-soft px-5 py-4">
+          No editor password is set yet, so other devices need the GitHub key.{' '}
+          <Link href="/admin/password" className="font-medium text-accent underline underline-offset-[3px]">
+            Set a password
+          </Link>{' '}
+          to sign in anywhere with just the password.
+        </p>
+      )}
       <p className="mt-3 max-w-[62ch] text-[1.05rem] text-text-soft">
         A save reaches the public site about a minute later.{doc.savedAt ? ` Last saved ${when(doc.savedAt)} (Dhaka time).` : ''}
       </p>
