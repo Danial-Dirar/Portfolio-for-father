@@ -149,6 +149,14 @@ html.lenis body {
     transform: none;
   }
 }
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes fill-down {
   from {
     transform: scaleY(0);
@@ -170,6 +178,12 @@ html.lenis body {
     animation: settle 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 450ms both;
   }
   @supports (animation-timeline: view()) {
+    .draw-on-view {
+      stroke-dasharray: 1;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
     .timeline-fill {
       animation: fill-down linear both;
       animation-timeline: view();

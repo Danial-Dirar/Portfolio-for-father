@@ -6,6 +6,7 @@ import { NavBar } from '@/components/NavBar';
 import { ResearchTabs } from '@/components/ResearchTabs';
 import { PhotoGallery } from '@/components/PhotoGallery';
 import { ProfileLinks } from '@/components/ProfileLinks';
+import { CareerSteps, KeyFigures, UnitDots, YearBars, YearBlocks, type Figure } from '@/components/KeyFigures';
 import { CitationChart } from '@/components/CitationChart';
 import { ContactForm } from '@/components/ContactForm';
 import { PublicationExplorer } from '@/components/PublicationExplorer';
@@ -94,11 +95,36 @@ export default async function Home() {
   const m = profile.metrics;
   const partialYear = citationsByYear[citationsByYear.length - 1]?.year ?? 2026;
 
-  const figures = [
-    { figure: ledger[0]?.figure ?? '31 years', text: 'at BMDA, from field office to Additional Chief Engineer' },
-    { figure: ledger[1]?.figure ?? '4,100', text: 'deep tube wells given prepaid metering under his project' },
-    { figure: String(pubs.count), text: 'publications, from journal articles to technical reports' },
-    { figure: String(m?.citations ?? ''), text: `citations on Google Scholar, h-index ${m?.hIndex ?? ''}` },
+  const yearOf = (date: string) => Number(date.slice(-4));
+  const bmdaStart = yearOf(career.bmda.start);
+  const bmdaEnd = yearOf(career.bmda.end);
+  const wells = Number((ledger[1]?.figure ?? '4,100').replace(/\D/g, ''));
+  const pubYears = pubs.items.map((p) => p.year);
+  const figures: Figure[] = [
+    {
+      figure: ledger[0]?.figure ?? '31 years',
+      text: 'at BMDA, from field office to Additional Chief Engineer',
+      drawing: <CareerSteps start={bmdaStart} end={bmdaEnd} posts={career.bmda.roles.map((r) => ({ title: r.title, year: yearOf(r.start) }))} />,
+      scale: [String(bmdaStart), String(bmdaEnd)],
+    },
+    {
+      figure: wells.toLocaleString('en'),
+      text: 'deep tube wells given prepaid metering under his project',
+      drawing: <UnitDots total={wells} per={50} />,
+      scale: ['One dot for every 50 wells'],
+    },
+    {
+      figure: String(pubs.count),
+      text: 'publications, from journal articles to technical reports',
+      drawing: <YearBlocks years={pubYears} />,
+      scale: [String(Math.min(...pubYears)), String(Math.max(...pubYears))],
+    },
+    {
+      figure: String(m?.citations ?? ''),
+      text: `citations on Google Scholar, h‑index ${m?.hIndex ?? ''}`,
+      drawing: <YearBars data={citationsByYear} partialYear={partialYear} />,
+      scale: [String(citationsByYear[0]?.year ?? ''), `${partialYear} so far`],
+    },
   ];
 
   return (
@@ -190,15 +216,10 @@ export default async function Home() {
         </section>
 
         {/* Key figures */}
-        <section aria-label="Key figures" className="border-y border-[#dfe5e2] bg-[#f3f6f4]">
-          <ul className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
-            {figures.map((f) => (
-              <li key={f.text}>
-                <p className="font-serif text-[clamp(2rem,3.4vw,2.7rem)] font-semibold leading-none text-[#0a6b4c]">{f.figure}</p>
-                <p className="mt-2 max-w-[26ch] text-[0.95rem] leading-snug text-[#3c4a59]">{f.text}</p>
-              </li>
-            ))}
-          </ul>
+        <section aria-label="Key figures" className="border-y border-rule">
+          <div className={`${wrap} py-12 md:py-14`}>
+            <KeyFigures items={figures} />
+          </div>
         </section>
 
         {/* About */}
